@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruta Chilanga</title>
+<meta name="description" content="Cours intensif d’espagnol mexicain en 12 semaines, 2 h par jour.">
+<meta name="theme-color" content="#F4F5F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1015" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ruta Chilanga">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: une ligne de métro en 4 lignes colorées (CDMX), 12 stations = 12 semaines ; chaque station se déverrouille quand les exercices obligatoires de la précédente sont cochés. */
+:root{
+  --bg:#F4F5F8; --surface:#FFFFFF; --ink:#16171D; --muted:#5B5F6E; --rule:#DDE0E7; --soft:#ECEEF3;
+  --l1:#D8327F; --l2:#0B5FB0; --l3:#9A8400; --l4:#E0730F;
+  --ok:#1F8A4C; --warn:#B7791F; --bad:#C2392B;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1015; --surface:#181A21; --ink:#ECEDF2; --muted:#A2A6B5; --rule:#2B2E39; --soft:#20232C;
+  --l1:#F2649F; --l2:#4D9BEA; --l3:#CDB52C; --l4:#F59A45;
+  --ok:#4CC27E; --warn:#E3A847; --bad:#EF6B5E; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0F1015; --surface:#181A21; --ink:#ECEDF2; --muted:#A2A6B5; --rule:#2B2E39; --soft:#20232C;
+  --l1:#F2649F; --l2:#4D9BEA; --l3:#CDB52C; --l4:#F59A45;
+  --ok:#4CC27E; --warn:#E3A847; --bad:#EF6B5E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.08}
+p{margin:0}
+a{color:var(--l2)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--l2);outline-offset:2px;border-radius:4px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.es{font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Hero */
+header.hero{padding-block:48px 28px;display:grid;gap:22px}
+.hero h1{font-size:clamp(44px,9vw,96px);font-weight:900;font-stretch:118%;letter-spacing:-.02em}
+.hero h1 span{font-stretch:70%;font-weight:600;color:var(--muted);font-size:.42em;letter-spacing:0;display:block;margin-top:8px}
+.hero .lead{max-width:62ch;font-size:17px;color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px}
+.fact{display:grid;gap:2px}
+.fact b{font-family:var(--display);font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.progress{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;display:grid;gap:10px}
+.progress .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;display:flex}
+.bar i{display:block;height:100%;transition:width .4s}
+.now{font-weight:600}
+
+section{padding-block:28px}
+.sec-h{display:grid;gap:6px;margin-bottom:18px}
+.sec-h h2{font-size:clamp(26px,4vw,36px);font-weight:800;font-stretch:105%}
+.sec-h p{color:var(--muted);max-width:64ch}
+
+/* Day template */
+.day{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px;display:grid;gap:14px}
+.daybar{display:flex;gap:3px;height:44px;border-radius:8px;overflow:hidden}
+.daybar div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--surface);min-width:0}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.block{display:grid;gap:4px;align-content:start;border-top:3px solid var(--c);padding-top:8px}
+.block b{font-size:14px}
+.block small{color:var(--muted);font-size:13px;line-height:1.45}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.rule{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;display:grid;gap:4px}
+.rule b{font-family:var(--display);font-size:17px;font-weight:700}
+.rule p{color:var(--muted);font-size:14px}
+
+/* Metro map */
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 10px;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.line{display:grid;gap:10px}
+.line-h{display:flex;align-items:center;gap:8px}
+.line-badge{font-family:var(--display);font-weight:900;font-size:13px;color:var(--surface);background:var(--c);border-radius:6px;padding:2px 7px}
+.line-h span{font-weight:600;font-size:14px}
+.stops{position:relative;display:grid;grid-template-columns:repeat(3,1fr)}
+.stops::before{content:"";position:absolute;left:16%;right:16%;top:13px;height:6px;background:var(--c);border-radius:3px;opacity:.9}
+.stop{position:relative;display:grid;justify-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;text-align:center}
+.stop .dot{width:32px;height:32px;border-radius:50%;background:var(--surface);border:5px solid var(--c);display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700}
+.stop.done .dot{background:var(--c);color:var(--surface)}
+.stop.current .dot{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 30%,transparent)}
+.stop.locked .dot{border-color:var(--rule);color:var(--muted)}
+.stop .name{font-size:12.5px;font-weight:600;line-height:1.2}
+.stop.locked .name{color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;color:var(--muted);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block;border:3px solid var(--muted)}
+.legend i.f{background:var(--muted)}
+
+/* Phase headers */
+.phase{margin-top:30px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.phase .line-badge{font-size:18px;padding:4px 10px}
+.phase h3{font-size:24px;font-weight:800;font-stretch:108%}
+.phase p{color:var(--muted);flex-basis:100%;max-width:66ch}
+
+/* Weeks */
+.weeks{display:grid;gap:12px;margin-top:14px}
+details.week,.week.locked{background:var(--surface);border:1px solid var(--rule);border-radius:12px;border-left:6px solid var(--c);scroll-margin-top:20px}
+.week summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 16px;align-items:center}
+.week summary::-webkit-details-marker{display:none}
+.wk-n{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--c);white-space:nowrap}
+.wk-title{min-width:0}
+.wk-title h4{font-size:22px;font-weight:800;font-stretch:104%}
+.wk-title p{color:var(--muted);font-size:14px;margin-top:3px}
+.wk-count{font-family:var(--mono);font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px;background:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.wk-count.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.week.locked{padding:16px 18px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 16px;align-items:center;opacity:.88}
+.week.locked h4{color:var(--muted)}
+.lock{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);font-weight:600}
+.lock svg{width:14px;height:14px}
+.topics{grid-column:2/4;color:var(--muted);font-size:13px}
+.wk-body{padding:0 18px 20px;display:grid;gap:18px}
+.goal{font-size:16px;max-width:70ch;border-top:1px solid var(--rule);padding-top:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
+@media (max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:18px;align-content:start;min-width:0}
+.card{display:grid;gap:10px;min-width:0}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:6px}
+.card-h h5{margin:0;font-family:var(--display);font-size:16px;font-weight:800;font-stretch:104%}
+.slot{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.verbs-t{font-weight:600}
+.note{color:var(--muted);font-size:14px}
+.note b{color:var(--ink)}
+ul.phr{list-style:none;margin:0;padding:0;display:grid}
+ul.phr li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:7px 0;border-bottom:1px dashed var(--rule)}
+ul.phr li:last-child{border-bottom:0}
+ul.phr .fr{grid-column:2;color:var(--muted);font-size:13.5px}
+.say{width:26px;height:26px;border-radius:50%;border:1px solid var(--rule);background:var(--soft);display:grid;place-items:center;cursor:pointer;padding:0;grid-row:span 2}
+.say svg{width:13px;height:13px}
+.say:hover{border-color:var(--c)}
+.nosay .say{display:none}
+.nosay ul.phr li{grid-template-columns:minmax(0,1fr)}
+.nosay ul.phr .fr{grid-column:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:4px 9px;border-radius:7px;background:var(--soft);border:1px solid var(--rule)}
+.chip b{font-weight:600}
+.chip em{font-style:normal;color:var(--muted)}
+.song{background:var(--soft);border-radius:10px;padding:14px;display:grid;gap:8px}
+.song .t{font-family:var(--display);font-size:18px;font-weight:800}
+.song .a{color:var(--muted);font-size:13px}
+.song blockquote{margin:0;padding-left:12px;border-left:3px solid var(--c);font-style:italic}
+.tasks{border:2px solid var(--c);border-radius:12px;padding:14px 16px;display:grid;gap:4px}
+.tasks .card-h{border-bottom-color:transparent}
+.task{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:7px 0;cursor:pointer}
+.task input{width:19px;height:19px;margin:2px 0 0;accent-color:var(--c);cursor:pointer}
+.task.exam{background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:8px;padding:10px}
+.task.exam .tag{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--c);display:block;margin-bottom:2px}
+.task:has(input:checked) .tx{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--rule)}
+.challenge{display:flex;gap:10px;align-items:baseline;font-size:14px}
+.challenge b{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+
+/* Fiches du jour */
+.days{border:1px solid var(--rule);border-radius:12px;overflow:hidden;scroll-margin-top:20px}
+.days-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:12px 16px 0}
+.days-h h5{margin:0;font-family:var(--display);font-size:16px;font-weight:800}
+.dtabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--rule);margin-top:10px}
+.dtab{flex:1 0 auto;min-width:42px;padding:9px 6px 8px;border:0;border-bottom:3px solid transparent;background:none;cursor:pointer;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted);display:grid;justify-items:center;gap:4px}
+.dtab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--c)}
+.dtab .ck{width:7px;height:7px;border-radius:50%;background:var(--rule)}
+.dtab.ok .ck{background:var(--ok)}
+.dpanel{padding:14px 16px 16px;display:grid;gap:10px}
+.dhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.dhead b{font-family:var(--display);font-size:19px;font-weight:800}
+ol.dsteps{list-style:none;margin:0;padding:0;display:grid}
+ol.dsteps li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px dashed var(--rule);font-size:14.5px}
+.dsteps .m{display:grid;gap:4px;align-content:start;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--muted)}
+.dsteps .m i{display:block;height:4px;border-radius:2px;background:var(--bc)}
+.dsteps .m span:first-child{color:var(--ink)}
+.dsteps .note{font-size:14px}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pchip{font:inherit;font-size:13px;font-weight:600;padding:4px 9px;border-radius:7px;border:1px solid var(--rule);background:var(--soft);cursor:pointer;color:var(--ink);text-align:left}
+.pchip:hover{border-color:var(--c)}
+.nosay .pchip{cursor:default}
+.dsteps .chips{margin-top:8px}
+.daydone{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer;padding-top:4px}
+.daydone input{width:19px;height:19px;margin:0;accent-color:var(--ok);cursor:pointer}
+.refh{border-top:1px solid var(--rule);padding-top:14px}
+.today{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface);border:1px solid var(--rule);border-left:6px solid var(--c);border-radius:12px;padding:14px 18px}
+.today > div{display:grid;gap:3px;min-width:0}
+.today h3{font-size:22px;font-weight:800;font-stretch:104%}
+.go{padding:10px 16px;border-radius:9px;border:0;background:var(--c);color:var(--surface);font-weight:700;cursor:pointer}
+@media (max-width:560px){ol.dsteps li{grid-template-columns:minmax(0,1fr);gap:6px}.dsteps .m{grid-template-columns:auto auto 1fr;align-items:center;gap:8px}}
+
+/* Toolbox */
+.tools{display:grid;gap:22px}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px;display:grid;gap:12px;min-width:0}
+.panel h3{font-size:22px;font-weight:800;font-stretch:104%}
+.panel > p{color:var(--muted);font-size:14px;max-width:66ch}
+.ahorita{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ahorita div{border:1px solid var(--rule);border-radius:10px;padding:12px;display:grid;gap:4px}
+.ahorita b{font-family:var(--display);font-size:16px}
+.ahorita small{color:var(--muted)}
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--soft);position:sticky;top:0}
+td:first-child{font-weight:700}
+tr:last-child td{border-bottom:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters input{flex:1 1 220px;min-width:0;padding:9px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:inherit}
+.fbtn{padding:7px 12px;border-radius:99px;border:1px solid var(--rule);background:var(--bg);cursor:pointer;font-size:13px;font-weight:600}
+.fbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.g{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;display:grid;gap:3px;align-content:start}
+.g .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.g b{font-size:15px}
+.g small{color:var(--muted);font-size:13px}
+.reg{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:5px;white-space:nowrap}
+.reg.n{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.reg.f{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.reg.v{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.play{display:grid;gap:0}
+.play div{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;padding:9px 0;border-bottom:1px dashed var(--rule);align-items:baseline}
+.play div:last-child{border-bottom:0}
+.play .w{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.play .y{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.res div{display:grid;gap:4px;align-content:start}
+.res b{font-family:var(--display);font-size:15px}
+.res ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+.final .task{border-bottom:1px dashed var(--rule)}
+.final .task:last-child{border-bottom:0}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:10px}
+.reset{padding:7px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--surface);cursor:pointer;font-size:13px}
+.reset.arm{border-color:var(--bad);color:var(--bad)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;max-width:calc(100% - 32px);box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:20}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:560px){
+  .week summary,.week.locked{grid-template-columns:minmax(0,1fr) auto}
+  .wk-n{grid-column:1/3}
+  .topics{grid-column:1/3}
+  .daybar div span{display:none}
+}
+.install{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface);border:1px dashed var(--l2);border-radius:12px;padding:14px 18px;--c:var(--l2)}
+.install > div{display:grid;gap:3px;min-width:0}
+.install b{font-family:var(--display);font-size:18px;font-weight:800}
+.install .btns{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Cours intensif · espagnol du Mexique · oral d’abord</div>
+    <h1>Ruta Chilanga<span>De débutant à conversation fluide en 12 semaines</span></h1>
+    <p class="lead">Un parcours en 12 stations, comme une ligne de métro de Mexico. Chaque semaine mélange verbes utiles, phrases de la rue, argot actuel et une chanson que tu détournes pour parler de ta propre vie. Tu ne passes à la station suivante qu’après avoir coché tous les exercices obligatoires.</p>
+    <div class="facts">
+      <div class="fact"><b>12</b><span class="eyebrow">semaines</span></div>
+      <div class="fact"><b>2 h</b><span class="eyebrow">par jour, 6 jours</span></div>
+      <div class="fact"><b>≈ 150 h</b><span class="eyebrow">de pratique</span></div>
+      <div class="fact"><b>B1</b><span class="eyebrow">objectif à l’oral</span></div>
+    </div>
+    <div class="progress" aria-live="polite">
+      <div class="row"><span class="eyebrow">Ta progression</span><span id="pct" class="eyebrow"></span></div>
+      <div class="bar" id="bar"></div>
+      <div class="row"><span>Station actuelle : <span class="now" id="now"></span></span><span class="note" id="saveinfo">Progression enregistrée dans ce navigateur.</span></div>
+    </div>
+    <div id="today"></div>
+    <div id="install" hidden></div>
+  </header>
+
+  <section id="methode">
+    <div class="sec-h">
+      <span class="eyebrow">La méthode</span>
+      <h2>Ta journée type de 2 heures</h2>
+      <p>Même structure tous les jours, contenu différent chaque jour. Chaque station contient 7 fiches (J1 à J7) qui disent quoi faire minute par minute ; la carte « Fiche du jour » en haut de page t’amène directement à la bonne. Le 7e jour est le jour d’examen : tu termines les exercices obligatoires et tu relèves le défi.</p>
+    </div>
+    <div class="day">
+      <div class="daybar" id="daybar" aria-label="Répartition des 120 minutes"></div>
+      <div class="blocks" id="blocks"></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>Parler avant d’écrire</b><p>Tout exercice se fait à voix haute, et la plupart s’enregistrent. Un mémo vocal raté vaut mieux qu’une fiche parfaite.</p></div>
+      <div class="rule"><b>La porte se mérite</b><p>Une station se débloque quand tous les exercices de la précédente sont cochés. Coche seulement ce que tu as vraiment fait.</p></div>
+      <div class="rule"><b>Recycler les paroles</b><p>Chaque chanson fournit une structure de phrase. Tu la réutilises pour parler de toi : c’est le remix.</p></div>
+      <div class="rule"><b>Mexique, pas Espagne</b><p>Pas de « vosotros », pas de « z » zézayé, prétérit plutôt que passé composé. On apprend ce qu’on entend à Mexico.</p></div>
+    </div>
+  </section>
+
+  <section id="ruta">
+    <div class="sec-h">
+      <span class="eyebrow">Le plan du réseau</span>
+      <h2>4 lignes, 12 stations</h2>
+      <p>Touche une station pour y aller. Les stations grises sont encore fermées.</p>
+    </div>
+    <div class="map" id="map"></div>
+    <div class="legend"><span><i class="f"></i> terminée</span><span><i></i> ouverte</span><span><i style="border-color:var(--rule)"></i> fermée</span></div>
+    <div id="phases"></div>
+  </section>
+
+  <section id="outils">
+    <div class="sec-h">
+      <span class="eyebrow">Boîte à outils</span>
+      <h2>À garder sous la main pendant 3 mois</h2>
+    </div>
+    <div class="tools">
+      <div class="panel">
+        <h3>Le décodeur « ahorita »</h3>
+        <p>Le mot le plus mexicain qui soit. Même mot, quatre sens : seul le contexte et le ton tranchent.</p>
+        <div class="ahorita">
+          <div><b>Tout de suite</b><span class="es">Ahorita mismo voy.</span><small>Avec « mismo » : c’est vraiment maintenant.</small></div>
+          <div><b>Plus tard</b><span class="es">Ahorita lo hago.</span><small>Dans 5 minutes… ou dans 3 heures.</small></div>
+          <div><b>Jamais (poliment)</b><span class="es">Ahorita te aviso.</span><small>Dit sans regarder : ne compte pas dessus.</small></div>
+          <div><b>Il y a un instant</b><span class="es">Ahorita lo vi pasar.</span><small>Avec un verbe au passé : ça vient d’arriver.</small></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Les 25 verbes qu’on entend partout</h3>
+        <p>Forme « yo » pour chaque temps travaillé. Si tu maîtrises ce tableau à voix haute en moins de 3 minutes, tu couvres l’essentiel des conversations.</p>
+        <div class="tbl"><table id="verbs"></table></div>
+      </div>
+
+      <div class="panel">
+        <h3>Glossaire des mexicanismes</h3>
+        <p>Tout l’argot de la route, classé par registre. Vert : partout. Orange : entre amis. Rouge : à comprendre, à manier avec prudence.</p>
+        <div class="filters">
+          <label class="sr" for="q">Chercher un mot</label>
+          <input id="q" type="search" placeholder="Chercher : lana, oso, chamba…">
+          <button class="fbtn" data-r="all" aria-pressed="true">Tous</button>
+          <button class="fbtn" data-r="n" aria-pressed="false">Neutre</button>
+          <button class="fbtn" data-r="f" aria-pressed="false">Familier</button>
+          <button class="fbtn" data-r="v" aria-pressed="false">Vulgaire</button>
+        </div>
+        <div class="gloss" id="gloss"></div>
+      </div>
+
+      <div class="panel">
+        <h3>La playlist de la route</h3>
+        <p>Une chanson par station. Les chansons traditionnelles sont libres de droits, leurs paroles sont citées dans le cours. Pour les autres, cherche les paroles sur un site de paroles et écoute la version officielle.</p>
+        <div class="play" id="play"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Ressources d’écoute</h3>
+        <div class="res">
+          <div><b>Séries (Netflix)</b><ul><li>Club de Cuervos</li><li>La Casa de las Flores</li><li>¿Quién mató a Sara?</li></ul></div>
+          <div><b>Films</b><ul><li>Nosotros los Nobles (2013)</li><li>Y tu mamá también (2001)</li><li>Coco, en version latino</li></ul></div>
+          <div><b>YouTube et podcasts</b><ul><li>Luisito Comunica (vlogs, débit rapide)</li><li>Leyendas Legendarias (podcast humour)</li><li>Vidéos de taquerías à CDMX</li></ul></div>
+          <div><b>Outils</b><ul><li>Anki : révision espacée</li><li>Tandem, HelloTalk : échanges</li><li>italki : profs, filtre « Mexique »</li><li>Forvo : prononciation de natifs</li></ul></div>
+        </div>
+      </div>
+
+      <div class="panel final">
+        <h3>« Très acceptable », concrètement</h3>
+        <p>Après la station 12, tu devrais pouvoir cocher tout ceci. Ce qui reste vide te dit quoi retravailler. 150 heures orientées oral mènent de façon réaliste à un B1 conversationnel ; la grammaire écrite viendra après.</p>
+        <div id="final"></div>
+      </div>
+    </div>
+    <div class="foot">
+      <span>La progression reste sur cet appareil et ce navigateur uniquement.</span>
+      <button class="reset" id="reset" type="button">Remettre la progression à zéro</button>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+const LINES=[
+  {k:"L1",name:"Arranque",c:"--l1",desc:"Les sons, la politesse, le présent. Survivre aux 100 premières interactions : saluer, commander, se déplacer."},
+  {k:"L2",name:"En la calle",c:"--l2",desc:"Raconter le passé, organiser une sortie, envoyer des vocaux. L’argot de base entre en scène."},
+  {k:"L3",name:"Como chilango",c:"--l3",desc:"Subjonctif, impératif, réactions, petits mots qui font sonner natif. C’est ici que tu te démarques."},
+  {k:"L4",name:"Fluidez",c:"--l4",desc:"Hypothèses, imprévus, travail, et une semaine d’immersion totale pour finir."}
+];
+const DAY=[
+  {m:10,k:"Repaso",d:"Révision Anki des phrases et mots des semaines passées.",c:"--l1"},
+  {m:20,k:"Escucha",d:"Écoute active de la source indiquée dans la station, sous-titres en espagnol.",c:"--l2"},
+  {m:25,k:"Verbos",d:"Conjugaison à voix haute, puis phrases sur ta vie avec ces verbes.",c:"--l3"},
+  {m:25,k:"Frases y jerga",d:"Shadowing : écouter, répéter avec le ton, puis mini-dialogues.",c:"--l4"},
+  {m:15,k:"Canción",d:"Chanter, mémoriser, puis remixer les paroles.",c:"--l1"},
+  {m:25,k:"Producción",d:"Parler : vocaux, jeux de rôle, monologues enregistrés.",c:"--l2"}
+];
+const W=[
+{n:1,l:0,st:"Qué Onda",t:"Les sons et le salut",
+ goal:"Prononcer comme un Mexicain, saluer, te présenter et comprendre les réponses de base.",
+ listen:"Vidéos courtes d’interviews de rue à Mexico, sous-titres espagnols. Note les salutations entendues.",
+ verbs:"ser · estar · tener · llamarse (présent)",
+ vnote:"<b>Ser</b> = ce que tu es (origine, métier, identité). <b>Estar</b> = comment ou où tu es. « Soy francés, estoy en Puebla, estoy cansado, tengo 30 años, me llamo… »",
+ phr:[["¿Qué onda?","Salut, ça dit quoi ? (entre jeunes, très courant)"],["¿Cómo estás? / ¿Cómo está usted?","Comment vas-tu ? / Comment allez-vous ?"],["Mucho gusto. — Igualmente.","Enchanté. — Moi de même."],["¿Mande?","Pardon ? Oui ? (la façon polie de faire répéter)"],["Con permiso.","Pardon, je passe / je me retire."],["¿Cuánto es?","Ça fait combien ?"],["¿Me lo repites más despacio?","Tu me le répètes plus lentement ?"],["Soy de Francia, pero vivo en…","Je suis de France, mais je vis à…"],["Gracias. — A la orden.","Merci. — À votre service."]],
+ slang:[["¿Qué onda?","salut, quoi de neuf"],["sale / va","OK, ça marche"],["¿mande?","pardon ?"],["ahorita","tout de suite… ou pas"]],
+ vocab:"Nombres 0–100 · pesos y centavos · jours de la semaine · familia (mamá, papá, hermano, primo) · sí / no / claro",
+ extra:["Prononciation",["Pas de « z » espagnol : <b>cerveza</b> se dit « servesa ».","<b>ll</b> et <b>y</b> sonnent comme le « y » de yoga.","<b>j</b> = un h soufflé doux. Dans <b>México</b> et <b>Oaxaca</b>, le x se dit aussi comme un j.","Les voyelles ne sont jamais nasales : <b>con</b> ne se dit pas comme « con » en français.","Le r roulé : entraîne-toi sur <b>pero / perro</b>, 5 minutes par jour."]],
+ song:{t:"Cielito Lindo",a:"Traditionnelle, Quirino Mendoza y Cortés, 1882",q:"Ay, ay, ay, ay, canta y no llores…",task:"Structure à recycler : <b>[verbe] y no [verbe]</b>. « Come y no llores », « Baila y no pienses », « Habla y no tengas miedo ». Puis : « porque cantando se alegran… » → <b>porque + gérondif + se…</b> : « porque bailando se olvida el estrés »."},
+ ex:["Shadowing : enregistre les 9 phrases de la semaine avec l’accent, puis compare avec un natif (vidéo ou Forvo).","Présente-toi en 60 secondes sans notes (nom, origine, âge, métier, pourquoi le Mexique). Enregistre-toi.","Chante le refrain de Cielito Lindo de mémoire et écris 5 remixes « X y no Y » sur ta vie.","Crée 50 cartes Anki : salutations, nombres, jours.","Caisse enregistreuse : dis à voix haute le prix en pesos de 20 objets autour de toi (« Esta taza cuesta ciento veinte pesos »)."],
+ dare:"Parle seul 5 minutes en espagnol chaque matin, même mal, même lentement."},
+{n:2,l:0,st:"Taquería",t:"Commander comme un local",
+ goal:"Commander, poser des questions sur la nourriture, payer. Et parler de tes projets avec le futur que les Mexicains utilisent vraiment.",
+ listen:"Vidéos de tournées de taquerías à Mexico. Repère comment les clients commandent.",
+ verbs:"Présent régulier -ar / -er / -ir · querer · poder · ir a + infinitif",
+ vnote:"<b>Ir a + infinitif</b> est le futur du quotidien : « Voy a comer », « Vamos a ir al centro ». Le futur simple (comeré) existe mais sert surtout à autre chose (voir station 9).",
+ phr:[["¿Me da tres de pastor, por favor?","Vous me donnez trois tacos al pastor ?"],["Con todo.","Avec tout (oignon, coriandre)."],["¿De qué hay?","Il y a quoi comme garnitures ?"],["¿Pica mucho?","C’est très piquant ?"],["Para llevar. / Para aquí.","À emporter. / Sur place."],["¿Me trae la cuenta?","Vous m’apportez l’addition ?"],["¿Aceptan tarjeta?","Vous prenez la carte ?"],["Me voy a echar unos tacos.","Je vais m’enfiler quelques tacos."],["¡Provecho!","Bon appétit ! (dit même aux inconnus qui mangent)"],["¿Qué le damos, joven?","Qu’est-ce qu’on vous sert, jeune homme ? (ce que tu entendras)"]],
+ slang:[["echarse algo","s’enfiler (un taco, une bière)"],["un chesco","un soda"],["un antojito","un en-cas de rue"],["el changarro","la petite échoppe"],["güero / güera","blond·e, personne à peau claire (sans insulte)"]],
+ vocab:"pastor · suadero · bistec · campechano · tortilla · salsa verde / roja · limón (citron vert) · aguacate · agua de horchata / de jamaica · elote · esquites · quesadilla",
+ extra:["À savoir",["À Mexico, une <b>quesadilla</b> n’a pas forcément de fromage : demande « con queso ».","On paie souvent à la fin en disant ce qu’on a mangé : « Fueron tres de pastor y un agua »."]],
+ song:{t:"La Bamba",a:"Son jarocho traditionnel, Veracruz",q:"Para bailar la bamba se necesita una poca de gracia",task:"Structure : <b>Para [infinitif] se necesita [nom]</b>. « Para comer tacos se necesita hambre », « Para hablar español se necesita práctica ». Fais-en 10 et chante-les sur l’air."},
+ ex:["Jeu de rôle taquería : enregistre les deux voix (taquero et client), 3 minutes, avec au moins 8 phrases de la semaine.","Conjugue à voix haute 15 verbes réguliers au présent (yo, tú, él, nosotros, ellos) en moins de 4 minutes.","« Mañana voy a… » : 10 phrases sur ton programme de demain, au futur proche.","10 remixes « Para ___ se necesita ___ », chantés sur l’air de La Bamba.","Regarde une vidéo de street food mexicaine et note 15 mots que tu as entendus."],
+ dare:"Cuisine un plat mexicain en commentant chaque étape à voix haute en espagnol."},
+{n:3,l:0,st:"Dónde Queda",t:"Se déplacer et dire ce qu’on aime",
+ goal:"Demander ton chemin, prendre le bus et le taxi, parler de tes goûts avec gustar et ses cousins.",
+ listen:"Un vlog de voyage dans Mexico (Coyoacán, Centro, Roma). Note chaque indication de direction.",
+ verbs:"Irréguliers au présent : ir, hacer, decir, salir, venir, ver, poner, saber, conocer · gustar, encantar, caer bien",
+ vnote:"<b>Gustar</b> se construit à l’envers : « Me gusta el mole » (singulier), « Me gustan los tacos » (pluriel). Même logique pour <b>encantar</b> et <b>caer bien / mal</b> (une personne qu’on apprécie ou pas).",
+ phr:[["¿Dónde queda el metro?","Où se trouve le métro ?"],["¿Está lejos? — Está a dos cuadras.","C’est loin ? — C’est à deux rues."],["Sigue derecho y das vuelta a la derecha.","Continue tout droit et tourne à droite."],["¿Este camión pasa por el Zócalo?","Ce bus passe par le Zócalo ?"],["¡Bajan! / En la esquina, por favor.","Je descends ! / Au coin, s’il vous plaît."],["¿Qué tanto falta?","Il reste combien (de temps, de trajet) ?"],["Está aquí a la vuelta.","C’est juste au coin."],["Me late mucho este barrio.","Ce quartier me plaît beaucoup."],["¿Me presta su baño?","Je peux utiliser vos toilettes ?"]],
+ slang:[["el camión","le bus (pas le camion)"],["el pesero / la micro","le minibus"],["la cuadra","le pâté de maisons"],["está retirado","c’est loin"],["me late","ça me plaît"],["¿te late?","ça te dit ?"]],
+ vocab:"calle · esquina · semáforo · glorieta · colonia (quartier) · centro · mercado · tianguis (marché de rue) · parada · boleto · tarjeta del metro",
+ song:{t:"Las Mañanitas",a:"Traditionnelle, chanson d’anniversaire",q:"Estas son las mañanitas que cantaba el rey David",task:"Tu la chanteras à chaque anniversaire au Mexique : apprends le premier couplet en entier. Structure : <b>Estas son las ___ que ___</b> : « Estas son las tortas que vende mi vecino », « Estos son los amigos que conozco en la escuela »."},
+ ex:["GPS humain : sur une carte de Coyoacán, décris à voix haute un trajet de A à B en 8 indications.","Drill des 9 irréguliers (3 tours), puis 20 phrases sur toi : « Salgo a las ocho », « Hago ejercicio »…","20 phrases avec « Me gusta / me encanta / no me gusta / me cae gordo » sur ta vie.","Chante Las Mañanitas (couplet 1) de mémoire et enregistre-la.","Mini-vlog de 2 minutes « Mi barrio » : où sont les choses, ce que tu aimes, ce que tu n’aimes pas."],
+ exam:"Examen Ligne 1 : conversation simulée de 5 minutes (te présenter, commander, demander ton chemin), enregistrée. Réussi si moins de 5 silences de plus de 3 secondes.",
+ dare:"Change la langue de ton téléphone en espagnol (Mexique) pour le reste du parcours."},
+{n:4,l:1,st:"El Finde",t:"Raconter ce qui s’est passé",
+ goal:"Raconter ton week-end, ta journée, une soirée. Au Mexique, le prétérit est LE temps du passé : « Hoy comí tacos », pas « he comido ».",
+ listen:"Club de Cuervos, épisode 1, sous-titres espagnols. Relève 10 verbes au prétérit.",
+ verbs:"Prétérit régulier + irréguliers : fui, tuve, estuve, hice, pude, dije, vi, di",
+ vnote:"<b>Ser</b> et <b>ir</b> ont le même prétérit : « Fui a una fiesta » (je suis allé), « Fue increíble » (c’était). Le contexte fait la différence.",
+ phr:[["¿Qué hiciste el finde?","Tu as fait quoi ce week-end ?"],["Fui a una fiesta y estuvo padrísima.","Je suis allé à une fête, c’était génial."],["No hice nada, me quedé en mi casa.","Je n’ai rien fait, je suis resté chez moi."],["¿Cómo te fue? — Me fue súper bien.","Ça s’est passé comment ? — Super bien."],["¿Viste el partido?","Tu as vu le match ?"],["Se me hizo tarde.","Je me suis mis en retard."],["Ya comí.","J’ai déjà mangé."],["¿Neta?","Sérieux ?"],["¡Qué oso!","La honte !"]],
+ slang:[["padre / padrísimo","cool / génial"],["chido","cool"],["la neta","la vérité, franchement"],["qué oso","quelle honte"],["el finde","le week-end"],["el antro","la boîte de nuit"],["crudo","avoir la gueule de bois"],["de pelos","super (un peu rétro)"]],
+ vocab:"fin de semana · fiesta · reventón · partido · película · plan · cita · anoche · ayer · antier (avant-hier, Mex.)",
+ song:{t:"La Llorona",a:"Traditionnelle de l’Isthme de Tehuantepec (versions de Chavela Vargas, Natalia Lafourcade, Ángela Aguilar)",q:"Todos me dicen el negro, Llorona, negro pero cariñoso",task:"Structure : <b>Todos me dicen ___, pero ___</b>. « Todos me dicen el francés, pero ya hablo como mexicano ». Écris 5 couplets sur toi, chante-les sur la mélodie."},
+ ex:["Journal parlé : chaque soir, 2 minutes au prétérit qui commencent par « Hoy… ». 6 enregistrements.","Drill des 8 irréguliers au prétérit : une phrase par personne pour chaque verbe.","Interrogatoire : écris 15 questions au prétérit (« ¿Dónde estuviste anoche? ») et réponds-y à voix haute comme un suspect.","Raconte un week-end (vrai ou inventé) en 2 minutes avec 6 mots d’argot de la semaine.","5 couplets « Todos me dicen…, pero… » chantés sur La Llorona."],
+ dare:"Raconte ton week-end en vocal à quelqu’un qui parle espagnol, sans préparer."},
+{n:5,l:1,st:"De Chiquito",t:"Décrire le passé, raconter une histoire",
+ goal:"Parler de ton enfance et de tes habitudes passées, et raconter une anecdote en mélangeant décor et action.",
+ listen:"Club de Cuervos, épisodes 2 et 3. Note 20 expressions.",
+ verbs:"Imparfait (-aba / -ía, era, iba, veía) · imparfait ou prétérit",
+ vnote:"<b>Imparfait</b> = le décor, l’habitude, ce qui durait. <b>Prétérit</b> = l’événement qui arrive. « Estaba en la calle cuando me llamó. »",
+ phr:[["Cuando era niño, vivía en Lyon.","Quand j’étais petit, je vivais à Lyon."],["Antes trabajaba en un banco, pero renuncié.","Avant je travaillais dans une banque, mais j’ai démissionné."],["Iba a la playa cada verano.","J’allais à la plage chaque été."],["Estaba bien dormido cuando sonó el teléfono.","Je dormais profondément quand le téléphone a sonné."],["¿Te acuerdas cuando…?","Tu te souviens quand… ?"],["De chiquito me encantaba el futbol.","Petit, j’adorais le foot."],["¿Platicamos un rato?","On discute un peu ?"],["Me dio mucha risa.","Ça m’a beaucoup fait rire."],["Ya ni me acuerdo.","Je ne m’en souviens même plus."]],
+ slang:[["güey / wey","mec, pote (entre amis, le ton compte)"],["carnal","frère, pote proche"],["cuate / compa","pote"],["la chamba","le boulot"],["la lana / el varo","le fric"],["una chela","une bière"],["¡aguas!","attention !"],["¡órale!","waouh / allez / d’accord"],["¡ándale!","allez / voilà, c’est ça"],["¡híjole!","oh là là"],["platicar","discuter (le verbe mexicain pour parler)"]],
+ vocab:"niñez · escuela · primaria · secundaria · prepa · vecinos · abuelos · el pueblo · las vacaciones · de chiquito",
+ song:{t:"Hasta la raíz",a:"Natalia Lafourcade, 2015",task:"Transcris le refrain à l’oreille, sans regarder, puis vérifie et compte tes erreurs. Relève tous les verbes et classe-les par temps. Écris 4 lignes sur l’endroit d’où tu viens."},
+ ex:["Raconte ton enfance en 3 minutes à l’imparfait. Enregistre-toi.","Story time : une anecdote drôle ou gênante en 2 minutes, imparfait pour le décor et prétérit pour l’action.","Fiche argot : 11 mots avec une phrase perso chacun, dits à voix haute avec le bon ton (« ¡Aguas, güey, viene un coche! »).","Transcription à l’oreille du refrain de Hasta la raíz, puis correction.","Regarde 2 épisodes de Club de Cuervos et note 20 expressions."],
+ dare:"Appelle (ou fais semblant d’appeler) un ami et raconte-lui ta pire honte d’enfance."},
+{n:6,l:1,st:"Ahorita",t:"Organiser une sortie, maîtriser WhatsApp",
+ goal:"Inviter, fixer un rendez-vous, changer de plan, annuler, et gérer le temps mexicain.",
+ listen:"Vlogs Luisito Comunica (débit rapide) : 2 vidéos de 10 minutes.",
+ verbs:"Verbes pronominaux (levantarse, bañarse, arreglarse, quedarse, irse, acordarse) · pronoms (se lo doy, te lo mando) · estar + gérondif",
+ vnote:"« Le doy el libro a Ana » → « <b>Se lo</b> doy ». Le « le » devient « se » devant lo/la. Et « Estoy llegando » au Mexique peut vouloir dire que tu n’es pas encore parti.",
+ phr:[["¿Qué planes para hoy?","Quels sont les plans aujourd’hui ?"],["¿Te late ir por unos tacos?","Ça te dit d’aller manger des tacos ?"],["Paso por ti a las ocho.","Je passe te prendre à huit heures."],["Ahorita te marco.","Je t’appelle tout de suite (en théorie)."],["Ya voy llegando.","J’arrive (peut-être encore chez soi)."],["¿En qué quedamos?","On avait dit quoi ?"],["Al rato nos vemos.","On se voit tout à l’heure."],["Ya merito llego.","J’y suis presque."],["Te mando la ubicación.","Je t’envoie la localisation."],["Ahí nos vidrios.","À plus (jeu de mots sur « nos vemos »)."]],
+ slang:[["al rato","tout à l’heure"],["ya merito","presque"],["marcar","appeler au téléphone"],["un aventón","un trajet en voiture, un lift"],["ahí nos vidrios","à plus"],["xfa · ntp · tqm","por favor · no te preocupes · te quiero mucho"],["jajaja / jsjsjs","mdr (jsjsjs = plus jeune)"]],
+ vocab:"cita · rato · ubicación · mensaje · audio (le vocal) · llamada · cancelar · posponer · llegar tarde",
+ song:{t:"Limón y sal",a:"Julieta Venegas, 2006",task:"Chante le refrain en karaoké. Puis écris un couplet de 4 lignes sur quelqu’un avec ses défauts et ses qualités, sur la même mélodie, avec « aunque » (même si)."},
+ ex:["10 vocaux WhatsApp de 30 secondes pour une sortie fictive : inviter, confirmer, changer l’heure, annuler, s’excuser.","Narration en direct : pendant ta routine du matin, décris tout ce que tu fais au présent progressif pendant 10 minutes.","20 transformations de pronoms : « Le doy el libro a Ana » → « Se lo doy ».","Décodeur ahorita : écris et joue 4 mini-dialogues où ahorita veut dire maintenant, plus tard, jamais, il y a un instant.","Trouve un partenaire mexicain sur Tandem ou HelloTalk et parle 15 minutes."],
+ exam:"Examen Ligne 2 : récit vocal de 5 minutes (ton week-end idéal + un souvenir d’enfance) avec au moins 10 mots d’argot, prétérit et imparfait corrects. Fais-le écouter à un natif et note ses remarques.",
+ dare:"Passe une soirée entière à écrire tes messages uniquement en espagnol."},
+{n:7,l:2,st:"Pásele",t:"Demander, conseiller, souhaiter",
+ goal:"La politesse mexicaine : demander sans brusquer, offrir, conseiller. Premier contact avec le subjonctif, dans les tournures qu’on entend tous les jours.",
+ listen:"La Casa de las Flores, épisode 1. Relève les impératifs et les « que + subjonctif ».",
+ verbs:"Impératif tú / usted (ven, dime, haz, pon, sal, ten, pásale / pásele) · subjonctif présent après querer que, ojalá, espero que, para que, cuando",
+ vnote:"Le subjonctif apparaît après un souhait ou une demande : « Quiero que <b>vengas</b> », « Ojalá que no <b>llueva</b> », et après « cuando » pour le futur : « Avísame cuando <b>llegues</b> ».",
+ phr:[["¡Pásele, pásele!","Entrez, entrez ! (les vendeurs)"],["¿Me pasas la sal?","Tu me passes le sel ?"],["¿Me podrías ayudar?","Tu pourrais m’aider ?"],["¿Gustas?","Tu en veux ? (on offre toujours ce qu’on mange)"],["Que te vaya bien.","Bonne continuation."],["Ojalá que no llueva.","Pourvu qu’il ne pleuve pas."],["Quiero que vengas a la fiesta.","Je veux que tu viennes à la fête."],["Avísame cuando llegues.","Préviens-moi quand tu arrives."],["¡Échale ganas!","Donne tout ! Courage !"],["No hay bronca.","Pas de problème."],["¿A cómo el kilo? — ¿Me lo deja en cien?","C’est combien le kilo ? — Vous me le faites à cent ?"]],
+ slang:[["pásele","entrez, servez-vous"],["¿gustas?","tu en veux ?"],["échale ganas","donne tout"],["no hay bronca","pas de souci"],["joven / güerita / jefe","comment on t’interpelle au marché"],["marchante","le client habitué"],["ándale pues","bon, d’accord alors"]],
+ vocab:"mercado · puesto · marchante · regatear · kilo · medio kilo · la bolsa · el cambio · ¿a cómo?",
+ song:{t:"¡Corre!",a:"Jesse & Joy, 2011",task:"La chanson est pleine d’impératifs. Relève-en au moins 5, puis réécris le refrain en version « conseils à un ami » avec tes propres impératifs."},
+ ex:["Coach de vie : 15 conseils à un ami à l’impératif tú, puis les mêmes en usted.","20 souhaits « Ojalá que… » pour toi, ta famille, le monde.","Jeu de rôle au marché : négocie 3 produits avec « ¿A cómo…? » et « ¿Me lo deja en…? ».","Relève 5 impératifs dans ¡Corre! et chante ta version perso du refrain.","Drill subjonctif présent : 12 verbes (ser, ir, tener, hacer, venir, poder, estar, saber, dar, decir, poner, salir) dans « Quiero que tú… »."],
+ dare:"Toute la journée, chaque fois que tu manges quelque chose, dis « ¿Gustas? » à voix haute."},
+{n:8,l:2,st:"No Manches",t:"Réagir et donner son avis",
+ goal:"Exprimer surprise, agacement, enthousiasme, gêne, et donner ton opinion avec les bonnes nuances de registre.",
+ listen:"Podcast Leyendas Legendarias, 20 minutes. Compte les « no manches » et les « está cañón ».",
+ verbs:"Subjonctif après émotion, doute, opinion négative (no creo que, me encanta que, qué bueno que) · verbes à la gustar : dar flojera, dar coraje, dar pena, caer gordo",
+ vnote:"« Creo que <b>es</b> » (indicatif) mais « No creo que <b>sea</b> » (subjonctif). Avec les émotions : « Me da coraje que siempre <b>llegue</b> tarde ».",
+ phr:[["¡No manches!","Sans déconner ! (version polie)"],["Está cañón.","C’est chaud, c’est difficile."],["Me cae gordo.","Je ne le supporte pas."],["¡Qué hueva! / Me da flojera.","La flemme !"],["Qué bueno que viniste.","Ça me fait plaisir que tu sois venu."],["No creo que sea buena idea.","Je ne crois pas que ce soit une bonne idée."],["Me da coraje que siempre llegue tarde.","Ça m’énerve qu’il arrive toujours en retard."],["Me da pena.","Je suis gêné, ça me met mal à l’aise."],["¿A poco?","Non ?! Vraiment ?"],["¡Qué gacho!","C’est moche, c’est dur."]],
+ slang:[["no manches","sans blague"],["no mames","sans déconner (vulgaire)"],["está cañón","c’est chaud"],["qué hueva","la flemme"],["buena onda / mala onda","sympa / pas sympa"],["fresa","bourgeois, snob"],["codo","radin"],["me vale","je m’en fiche"],["qué gacho","c’est moche, c’est cruel"],["¿qué pedo?","ça dit quoi / c’est quoi le problème (vulgaire)"]],
+ vocab:"opinión · estar de acuerdo · tener razón · la neta · la verdad · me parece que · depende",
+ extra:["Registre",["<b>No manches</b> passe partout entre amis. <b>No mames</b> et <b>qué pedo</b> sont vulgaires : comprends-les, utilise-les seulement entre amis proches.","Les Mexicains évitent le « non » sec. « Está difícil » ou « a ver » veut souvent dire non."]],
+ song:{t:"Ella baila sola",a:"Eslabón Armado et Peso Pluma, 2023",task:"Corrido tumbado au débit rapide et plein d’argot. Joue au bingo : liste 10 mots d’argot de la route et coche ceux que tu entends. Puis répète 2 lignes au même rythme."},
+ ex:["Critique de ciné : ton avis en 2 minutes sur Nosotros los Nobles ou Y tu mamá también, avec 5 tournures au subjonctif.","Réagis à voix haute à 20 situations inventées avec la bonne expression (¡No manches!, ¡Qué padre!, ¡Qué gacho!, ¡Qué oso!).","Classe 20 mots d’argot en neutre / familier / vulgaire et dis pour chacun avec qui tu l’utiliserais.","Bingo argot : 20 minutes de Luisito Comunica, coche 10 expressions entendues.","10 phrases « Me da ___ que ___ » (coraje, miedo, gusto, risa, pena)."],
+ dare:"Raconte en 3 minutes une chose qui t’énerve vraiment, avec un maximum de réactions mexicaines."},
+{n:9,l:2,st:"Tantito",t:"Les petits mots qui font natif",
+ goal:"Diminutifs, mots de remplissage, intensifs, et deux temps pour nuancer : le futur de probabilité et le conditionnel.",
+ listen:"¿Quién mató a Sara?, épisode 1. Note chaque diminutif (-ito, -ita).",
+ verbs:"Futur de probabilité (¿Qué hora será?) · conditionnel (Yo que tú, iría · Me gustaría · ¿Podrías…?)",
+ vnote:"Au Mexique, le futur simple sert surtout à <b>supposer</b> : « Estará en el tráfico » = il doit être dans les bouchons. « ¿Dónde andará Juan? » = où peut bien être Juan ?",
+ phr:[["Espérame tantito.","Attends-moi un tout petit peu."],["Está aquí cerquita.","C’est tout près."],["Nomás quería saludarte.","Je voulais juste te dire bonjour."],["O sea, ¿cómo?","Genre, comment ça ?"],["Este… no sé.","Euh… je ne sais pas."],["¿Verdad que sí?","Pas vrai ?"],["Yo que tú, no iría.","À ta place, je n’irais pas."],["¿Dónde andará Juan?","Où peut bien être Juan ?"],["Me gustaría ir a Oaxaca.","J’aimerais aller à Oaxaca."],["Estuvo bien rico.","C’était vraiment délicieux."]],
+ slang:[["-ito / -ita","diminutif partout : cafecito, ratito, tantito"],["bien + adj.","très : bien padre, bien rico"],["re-","super : rebueno"],["o sea","genre, c’est-à-dire"],["este…","euh…"],["nomás","juste, seulement"],["un buen","beaucoup : había un buen de gente"],["chafa","nul, de mauvaise qualité"],["un chingo","plein, beaucoup (vulgaire)"]],
+ vocab:"un ratito · tantito · cerquita · ahorita · poquito · despacito · un cafecito · una cervecita",
+ song:{t:"Eres",a:"Café Tacvba, 2003",task:"Écoute 3 fois et relève les tournures « eres / es / lo que ». Puis écris ta propre déclaration de 8 lignes qui commencent toutes par « Eres… », et chante-la."},
+ ex:["Défi diminutifs : reformule 20 phrases (« Dame un café » → « ¿Me das un cafecito? »).","Probabilité : 10 photos de gens, 3 hypothèses au futur pour chacune (« Será doctor, tendrá 40 años… »).","Monologue « Yo que tú… » : 10 conseils au conditionnel à quelqu’un qui part au Mexique.","3 minutes de conversation libre enregistrée avec 8 mots de remplissage placés naturellement.","Ta déclaration « Eres… » en 8 lignes, chantée et enregistrée."],
+ exam:"Examen Ligne 3 : 15 minutes de conversation avec un natif (italki ou tandem), enregistrée. Grille : subjonctif au moins 3 fois, impératif 3 fois, 10 mots d’argot, aucun passage au français ou à l’anglais.",
+ dare:"Pendant une journée, ajoute un diminutif dans chaque phrase que tu dis en espagnol."},
+{n:10,l:3,st:"Se Me Olvidó",t:"Durée, processus et imprévus",
+ goal:"Dire depuis combien de temps tu fais quelque chose, gérer une panne, une pharmacie, un oubli.",
+ listen:"Leyendas Legendarias, un épisode complet. Résume-le en 2 minutes.",
+ verbs:"Périphrases : llevar + gérondif, acabar de, volver a, seguir + gérondif, dejar de, ponerse a · « se » accidentel (se me olvidó, se me cayó) · passé composé pour l’expérience",
+ vnote:"<b>Se me olvidó</b> : littéralement « ça s’est oublié à moi ». Les Mexicains l’utilisent pour tout accident : se me cayó, se me perdió, se me descompuso. Le passé composé sert surtout pour l’expérience : « ¿Has ido a Guanajuato? ».",
+ phr:[["Llevo dos meses estudiando español.","J’apprends l’espagnol depuis deux mois."],["Acabo de llegar.","Je viens d’arriver."],["Se me olvidó la cartera.","J’ai oublié mon portefeuille."],["Se me descompuso el coche.","Ma voiture est tombée en panne."],["Me siento mal, me duele la panza.","Je ne me sens pas bien, j’ai mal au ventre."],["¿Hay una farmacia por aquí?","Il y a une pharmacie près d’ici ?"],["¿Has ido a Guanajuato? — Nunca he ido.","Tu es déjà allé à Guanajuato ? — Jamais."],["Se me antojó un tamal.","J’ai eu envie d’un tamal."],["Volví a perder las llaves.","J’ai encore perdu mes clés."],["Sigo sin entender.","Je ne comprends toujours pas."]],
+ slang:[["la panza","le ventre"],["estar malito","être un peu malade"],["la gripa","le rhume, la grippe"],["descomponerse","tomber en panne"],["el cel / la compu","le portable / l’ordi"],["se me acabó la pila","je n’ai plus de batterie"],["se me antojó","j’ai eu envie de"]],
+ vocab:"farmacia · pastilla · receta · doctor · cajero · tarjeta · cargador · taller (garage) · llaves · cartera",
+ song:{t:"Volver, volver",a:"Vicente Fernández, 1972 (Fernando Z. Maldonado)",task:"La ranchera qu’on chante à pleins poumons en fin de soirée. Apprends le refrain comme au mariachi, puis 10 phrases avec <b>volver a + infinitif</b> : « Quiero volver a Oaxaca », « Volví a comer chapulines »."},
+ ex:["Mon parcours : 3 minutes avec llevar + gérondif, acabar de, seguir et dejar de.","Journée catastrophe : raconte une journée où tout va mal avec 10 « se me… ».","Deux jeux de rôle de 2 minutes : à la pharmacie, puis chez le mécanicien.","Chante le refrain de Volver, volver et dis 10 phrases avec « volver a ».","Écoute un épisode de Leyendas Legendarias et résume-le en 2 minutes."],
+ dare:"Explique à voix haute comment réparer ou utiliser un objet chez toi, comme dans un tuto."},
+{n:11,l:3,st:"Si Tuviera",t:"Hypothèses, rêves et travail",
+ goal:"Parler de ce que tu ferais si…, débattre, et tenir une conversation sur le travail.",
+ listen:"Nosotros los Nobles (film complet, en deux fois). Note les phrases avec « si ».",
+ verbs:"Subjonctif imparfait (tuviera, fuera, pudiera, hiciera) + conditionnel · como si · ojalá + subj. imparfait",
+ vnote:"<b>Si + subjonctif imparfait, conditionnel</b> : « Si <b>tuviera</b> lana, me <b>iría</b> a Oaxaca ». Truc : pars de la 3e personne du pluriel du prétérit (tuvieron) et remplace -ron par -ra.",
+ phr:[["Si tuviera más tiempo, aprendería a cocinar mole.","Si j’avais plus de temps, j’apprendrais à cuisiner le mole."],["Si yo fuera tú, le hablaría.","Si j’étais toi, je lui parlerais."],["Ojalá pudiera quedarme más.","Si seulement je pouvais rester plus."],["Habla como si fuera de aquí.","Il parle comme s’il était d’ici."],["¿Qué harías si te ganaras la lotería?","Tu ferais quoi si tu gagnais au loto ?"],["Me tengo que poner las pilas.","Je dois me bouger."],["¿A qué te dedicas?","Tu fais quoi dans la vie ?"],["Ando en friega con la chamba.","Je suis débordé au boulot."],["Mi jefe es bien buena onda.","Mon chef est vraiment sympa."]],
+ slang:[["chambear","travailler"],["ponerse las pilas","se bouger"],["estar en friega","être débordé"],["la quincena","la paie (tous les 15 jours)"],["la talacha","le sale boulot, les corvées"],["godín","employé de bureau (moqueur)"],["la hora de la comida","le déjeuner (vers 14 h–16 h)"]],
+ vocab:"trabajo · empresa · jefe · compañeros · sueldo · entrevista · horario · renunciar · emprender · negocio",
+ song:{t:"Querida",a:"Juan Gabriel, 1984",task:"Juanga est une icône : chante le refrain à fond. Relève les verbes, puis écris un couplet de 4 lignes « Si tú…, yo… » avec subjonctif imparfait et conditionnel."},
+ ex:["Chaîne d’hypothèses : 20 « si » enchaînés (« Si tuviera lana, me iría a Oaxaca. Si me fuera a Oaxaca, comería mole… »).","Simulation d’entretien d’embauche de 10 minutes, enregistrée (présente-toi, ton parcours, tes qualités, tes projets).","Débat solo : 3 minutes pour, 3 minutes contre « ¿Es mejor vivir en la CDMX o en la playa? ».","Drill subjonctif imparfait : 12 verbes irréguliers, 2 phrases chacun.","Refrain de Querida + ton couplet « Si tú…, yo… »."],
+ dare:"Fais un pitch de 2 minutes de ton projet professionnel en espagnol, comme devant un investisseur mexicain."},
+{n:12,l:3,st:"Terminal",t:"Un día en México",
+ goal:"L’autonomie : une semaine d’immersion où l’espagnol est ta seule langue pendant tes 2 heures, et un projet final qui réunit tout.",
+ listen:"Au choix, sans sous-titres : un épisode de série, un vlog, un podcast. Vérifie ta compréhension après.",
+ verbs:"Révision complète : les 25 verbes du tableau, à tous les temps travaillés",
+ vnote:"Fais le tableau des 25 verbes de la boîte à outils à voix haute chaque jour. Objectif : moins de 3 minutes sans erreur.",
+ phr:[["¿Me explicas cómo funciona?","Tu m’expliques comment ça marche ?"],["No me queda claro.","Ce n’est pas clair pour moi."],["¿Cómo se dice … en español?","Comment on dit … en espagnol ?"],["¿Qué quiere decir « … »?","Ça veut dire quoi « … » ?"],["A ver, déjame pensar.","Voyons, laisse-moi réfléchir."],["La neta, me la pasé increíble.","Franchement, je me suis éclaté."],["Gracias por todo, de veras.","Merci pour tout, vraiment."],["¡Nos vemos pronto, carnal!","À bientôt, mon frère !"]],
+ slang:[["me la pasé","j’ai passé (un bon moment)"],["de veras","vraiment"],["a ver","voyons"],["Révision","tout le glossaire de la route"]],
+ vocab:"Révision : les 12 listes de vocabulaire + le glossaire complet",
+ song:{t:"Ta chanson finale",a:"Au choix dans la playlist",task:"Choisis UNE chanson de la playlist, apprends-la en entier et enregistre-la. Puis écris un couplet à toi de 8 lignes qui utilise présent, prétérit, imparfait, subjonctif et 5 mots d’argot."},
+ ex:["Une journée 100 % espagnol : téléphone, séries, liste de courses, pensées.","Podcast perso de 10 minutes : « Mis tres meses aprendiendo español mexicano », avec tous les temps.","Écris et chante ton couplet de 8 lignes (présent, prétérit, imparfait, subjonctif, 5 mots d’argot).","30 minutes de conversation avec un natif, sans préparation, enregistrée.","Réécoute ton enregistrement de la semaine 1 et écris 10 progrès concrets."],
+ exam:"Examen final : coche la grille « Très acceptable » de la boîte à outils. Ce qui reste vide devient ton programme du mois suivant.",
+ dare:"Planifie (vraiment) un voyage au Mexique, en espagnol : itinéraire, budget en pesos, phrases à dire."}
+];
+const VERBS=[
+["ser","soy","fui","era","sea","sería"],["estar","estoy","estuve","estaba","esté","estaría"],["tener","tengo","tuve","tenía","tenga","tendría"],["hacer","hago","hice","hacía","haga","haría"],["ir","voy","fui","iba","vaya","iría"],["poder","puedo","pude","podía","pueda","podría"],["decir","digo","dije","decía","diga","diría"],["querer","quiero","quise","quería","quiera","querría"],["ver","veo","vi","veía","vea","vería"],["dar","doy","di","daba","dé","daría"],["saber","sé","supe","sabía","sepa","sabría"],["pasar","paso","pasé","pasaba","pase","pasaría"],["llegar","llego","llegué","llegaba","llegue","llegaría"],["quedar","quedo","quedé","quedaba","quede","quedaría"],["poner","pongo","puse","ponía","ponga","pondría"],["salir","salgo","salí","salía","salga","saldría"],["venir","vengo","vine","venía","venga","vendría"],["creer","creo","creí","creía","crea","creería"],["hablar","hablo","hablé","hablaba","hable","hablaría"],["llevar","llevo","llevé","llevaba","lleve","llevaría"],["dejar","dejo","dejé","dejaba","deje","dejaría"],["sentir","siento","sentí","sentía","sienta","sentiría"],["conocer","conozco","conocí","conocía","conozca","conocería"],["pensar","pienso","pensé","pensaba","piense","pensaría"],["gustar","me gusta","me gustó","me gustaba","me guste","me gustaría"]
+];
+const GLOSS=[
+["¿mande?","pardon ? oui ?","n"],["ahorita","maintenant / plus tard / jamais","n"],["el camión","le bus","n"],["la cuadra","le pâté de maisons","n"],["la colonia","le quartier","n"],["el tianguis","le marché de rue","n"],["¿a cómo?","c’est combien ?","n"],["¡provecho!","bon appétit","n"],["pásele","entrez, servez-vous","n"],["¿gustas?","tu en veux ?","n"],["güero / güera","personne à peau claire","n"],["ya merito","presque","n"],["al rato","tout à l’heure","n"],["marcar","appeler (téléphone)","n"],["platicar","discuter","n"],["padre","cool, génial","n"],["un aventón","un lift en voiture","n"],["la quincena","la paie de la quinzaine","n"],["descomponerse","tomber en panne","n"],["la panza","le ventre","n"],["la gripa","le rhume","n"],["nomás","juste, seulement","n"],["está retirado","c’est loin","n"],["antier","avant-hier","n"],["de veras","vraiment","n"],
+["¿qué onda?","salut, quoi de neuf","f"],["sale / va","OK","f"],["me late / ¿te late?","ça me plaît / ça te dit ?","f"],["la neta","la vérité, franchement","f"],["¡qué oso!","la honte","f"],["el finde","le week-end","f"],["el antro","la boîte de nuit","f"],["crudo","avoir la gueule de bois","f"],["chido","cool","f"],["güey / wey","mec, pote","f"],["carnal","frère, pote proche","f"],["cuate / compa","pote","f"],["la chamba","le boulot","f"],["la lana / el varo","le fric","f"],["una chela","une bière","f"],["¡aguas!","attention !","f"],["¡órale!","waouh / allez / d’accord","f"],["¡ándale!","allez / c’est ça","f"],["¡híjole!","oh là là","f"],["ahí nos vidrios","à plus","f"],["no manches","sans blague","f"],["está cañón","c’est chaud, difficile","f"],["qué hueva","la flemme","f"],["me cae gordo","je ne le supporte pas","f"],["buena / mala onda","sympa / pas sympa","f"],["fresa","bourgeois, snob","f"],["codo","radin","f"],["me vale","je m’en fiche","f"],["qué gacho","c’est moche, cruel","f"],["¿a poco?","non ?! vraiment ?","f"],["chafa","nul, de mauvaise qualité","f"],["un buen","beaucoup","f"],["ponerse las pilas","se bouger","f"],["échale ganas","donne tout","f"],["en friega","débordé","f"],["godín","employé de bureau","f"],["la talacha","le sale boulot","f"],["un chesco","un soda","f"],["el changarro","la petite échoppe","f"],["no hay bronca","pas de problème","f"],["de pelos","super","f"],
+["no mames","sans déconner","v"],["¿qué pedo?","ça dit quoi / quel est le problème","v"],["un chingo","plein, beaucoup","v"],["está de poca madre","c’est génial","v"],["la peda","la cuite","v"],["naco","plouc (péjoratif et classiste : à éviter)","v"]
+];
+const FINAL=[
+"Je tiens 30 minutes de conversation avec un Mexicain sans passer au français.",
+"Je raconte une histoire au passé en mélangeant prétérit et imparfait sans y penser.",
+"Je donne mon avis et je réagis avec « no creo que », « ojalá », « qué bueno que ».",
+"Je commande, je négocie, je demande mon chemin et je règle un imprévu seul.",
+"J’utilise correctement au moins 40 mexicanismes, au bon registre.",
+"Je comprends environ 70 % d’un épisode de série mexicaine avec sous-titres espagnols.",
+"Je chante au moins 3 chansons de la playlist de mémoire.",
+"Je fais des hypothèses : « Si tuviera…, haría… »."
+];
+
+/* ---------- état ---------- */
+const KEY="ruta-chilanga-v1";
+let S={done:{},final:{},days:{}};
+try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);S.done=p.done||{};S.final=p.final||{};S.days=p.days||{};}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){const s=document.getElementById("saveinfo");if(s)s.textContent="Ce navigateur bloque l’enregistrement : ta progression sera perdue en fermant la page.";}}
+const tasksOf=w=>w.exam?[...w.ex,w.exam]:w.ex;
+const doneCount=w=>tasksOf(w).filter((_,i)=>S.done[w.n+"-"+i]).length;
+const isDone=w=>doneCount(w)===tasksOf(w).length;
+function isOpen(n){for(let i=0;i<n-1;i++){if(!isDone(W[i]))return false;}return true;}
+const currentN=()=>{for(const w of W){if(!isDone(w))return w.n;}return 13;};
+const col=l=>"var("+LINES[l].c+")";
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const strip=s=>s.replace(/<[^>]+>/g,"");
+
+/* ---------- voix ---------- */
+const canSpeak="speechSynthesis" in window && typeof SpeechSynthesisUtterance!=="undefined";
+if(!canSpeak)document.documentElement.classList.add("nosay");
+let esVoice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();esVoice=v.find(x=>/es[-_]MX/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null;}catch(e){}}
+if(canSpeak){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}}
+function speak(t){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/—/g,",").replace(/\//g,","));u.lang="es-MX";if(esVoice)u.voice=esVoice;u.rate=.92;speechSynthesis.speak(u);}catch(e){}}
+const SPK='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 6h2.5L8 3v10L4.5 10H2z"/><path d="M10.5 5.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12.4 3.4a6.5 6.5 0 0 1 0 9.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+const LOCK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>';
+
+/* ---------- fiches du jour ---------- */
+const DN=["Découverte","Ancrage","Expansion","Remix","Mémoire","Mise en scène","Día de prueba"];
+const DSUM=["nouvelles phrases, nouveaux verbes, exercice 1","drill chronométré, exercice 2","fin des phrases, argot, exercice 3","remix de la chanson, exercice 4","test de mémoire, exercice 5","dialogue et rattrapage","examen et exercices restants"];
+const SEL={};
+const part=(a,k,i)=>{const s=Math.ceil(a.length/k);return a.slice(i*s,(i+1)*s);};
+const pchips=l=>`<div class="pchips">${l.map(p=>`<button type="button" class="pchip" data-say="${esc(strip(p[0]))}" title="${esc(p[1])}">${p[0]}</button>`).join("")}</div>`;
+const schips=l=>`<div class="chips">${l.map(s=>`<span class="chip"><b>${s[0]}</b> <em>${s[1]}</em></span>`).join("")}</div>`;
+function plan(w,d){
+  const first=w.n===1, pA=part(w.phr,3,0), pB=part(w.phr,3,1), pC=part(w.phr,3,2), s1=part(w.slang,2,0), s2=part(w.slang,2,1);
+  const exN=i=>`<b>Exercice obligatoire ${i+1}.</b> ${w.ex[i]}`;
+  const R=[
+    first?"Installe Anki et crée tes premières cartes avec les phrases et le vocabulaire de la semaine.":"Crée les cartes de la semaine (phrases + vocabulaire), puis fais les révisions du jour.",
+    "Révisions Anki du jour. Dis chaque réponse à voix haute avant de retourner la carte.",
+    "Anki en sens inverse : tu lis le français, tu dis l’espagnol à voix haute.",
+    first?"Révisions Anki du jour, puis compte de 0 à 100 de 5 en 5 à voix haute.":"Révisions Anki du jour, puis récite 5 phrases d’une semaine passée sans regarder.",
+    "Révisions Anki. Ajoute en nouvelles cartes les phrases ratées hier.",
+    first?"Révisions Anki, puis dis 10 prix en pesos à voix haute.":"Révisions Anki, puis prends 10 mots au hasard dans le glossaire et fais une phrase avec chacun.",
+    "Revois seulement les cartes que tu as ratées cette semaine."];
+  const E=[
+    `Première écoute, sous-titres espagnols, sans pause : capte le sujet général. <span class="note">Source : ${w.listen}</span>`,
+    "Même source : réécoute 10 minutes en faisant pause à chaque phrase comprise à moitié. Note 5 expressions.",
+    "Continue la source et repère l’argot de la semaine. Note la phrase complète où chaque mot apparaît.",
+    "Shadowing : choisis 2 minutes de dialogue et parle en même temps que les voix, 5 fois, jusqu’à suivre le rythme.",
+    "15 minutes sans sous-titres, puis 5 minutes avec. Note ce que tu avais raté.",
+    "Écoute libre : une source de la liste des ressources, pour le plaisir.",
+    "Réécoute tes enregistrements de la semaine. Note 3 erreurs à corriger et 3 progrès."];
+  const V=[
+    `Découvre <b>${w.verbs}</b>. ${w.vnote} Conjugue chaque verbe à voix haute 3 fois, lentement.`,
+    "Drill chronométré : conjugue tout d’un trait et note ton temps. Puis 10 phrases vraies sur ta vie avec ces verbes.",
+    "Questions-réponses : pose-toi 10 questions avec les verbes de la semaine et réponds en phrases complètes.",
+    first?"Mélange : 15 phrases qui alternent ser, estar et tener. Ne t’arrête pas sur les erreurs.":"Mélange : 15 phrases qui alternent les temps de cette semaine et ceux des semaines passées.",
+    "Traduction express : 15 phrases de ton quotidien que tu penses en français, dites directement en espagnol.",
+    "Drill chronométré : bats ton temps du jour 2. Puis les colonnes déjà vues du tableau des 25 verbes.",
+    "Auto-test : enregistre-toi en conjuguant sans support, puis vérifie avec la fiche."];
+  const F=[
+    `Shadowing : touche une phrase pour l’entendre, répète-la 5 fois avec le ton, puis dis-la sans regarder.${pchips(pA)}`,
+    `Même méthode avec les phrases suivantes, puis revois celles d’hier.${pchips(pB)}`,
+    `Dernières phrases de la semaine, puis la première moitié de l’argot : une phrase perso pour chaque mot.${pchips(pC)}${schips(s1)}`,
+    `Seconde moitié de l’argot : une phrase perso pour chaque mot, dite avec le bon ton.${schips(s2)}`,
+    "Test de mémoire : lis la traduction française de chaque phrase de la semaine et dis l’espagnol. Les ratées vont dans Anki.",
+    "Mini-dialogue : écris et joue un dialogue d’une minute avec 6 phrases et 4 mots d’argot de la semaine. Fais les deux voix.",
+    "Récite toutes les phrases et tout l’argot de la semaine sans aide. Objectif : 80 % du premier coup."];
+  const t=w.song.t;
+  const C=[
+    w.n===12?"Choisis ta chanson finale dans la playlist et écoute-la 3 fois avec les paroles.":`Écoute « ${t} » 3 fois avec les paroles. Traduis ce que tu peux, souligne ce qui t’échappe.`,
+    w.song.q?`Apprends cette ligne par cœur et chante-la 10 fois : « ${w.song.q} »`:"Apprends le refrain par cœur, ligne par ligne, et chante-le 10 fois.",
+    "Chante en entier avec l’enregistrement, en suivant les paroles.",
+    `Remix. ${w.song.task}`,
+    "Chante de mémoire, sans les paroles. Note les trous et révise-les.",
+    "Enregistre-toi en train de chanter et compare ta prononciation avec l’original.",
+    "Chante ton remix devant quelqu’un, ou filme-toi."];
+  const P=[
+    exN(0)+` <span class="note">Coche-le dans la liste des exercices quand c’est fait. Si un exercice s’étale sur plusieurs jours, continue-le 5 minutes chaque jour.</span>`,
+    exN(1),exN(2),exN(3),exN(4),
+    "Reprends l’exercice qui t’a le plus coûté cette semaine et refais-le en mieux. Puis 10 minutes de monologue libre sur l’objectif de la semaine.",
+    (w.exam?`<b>${w.exam}</b>`:`<b>Défi de la semaine.</b> ${w.dare}`)+` <span class="note">Termine aussi les exercices obligatoires non cochés : ce sont eux qui ouvrent la station suivante.</span>`];
+  return [R[d],E[d],V[d],F[d],C[d],P[d]];
+}
+function firstDay(w){let d=0;while(d<6&&S.days[w.n+"-"+d])d++;return d;}
+const selDay=w=>SEL[w.n]!==undefined?SEL[w.n]:firstDay(w);
+function daysInner(w,d){
+  const steps=plan(w,d).map((txt,i)=>`<li><div class="m" style="--bc:var(${DAY[i].c})"><span>${DAY[i].k}</span><span>${DAY[i].m} min</span><i></i></div><div>${txt}</div></li>`).join("");
+  const k=w.n+"-"+d;
+  return `<div class="days-h"><h5>Fiches du jour</h5><span class="slot">7 jours · 2 h par jour</span></div>
+  <div class="dtabs" role="tablist" aria-label="Jours de la semaine ${w.n}">${DN.map((x,i)=>`<button type="button" role="tab" class="dtab${S.days[w.n+"-"+i]?" ok":""}" aria-selected="${i===d}" data-dw="${w.n}" data-dd="${i}" title="Jour ${i+1} · ${x}">J${i+1}<span class="ck"></span></button>`).join("")}</div>
+  <div class="dpanel" role="tabpanel"><div class="dhead"><b>Jour ${d+1} · ${DN[d]}</b><span class="slot">S${w.n} · ${esc(w.st)}</span></div><ol class="dsteps">${steps}</ol>
+  <label class="daydone" for="dd${k}"><input type="checkbox" id="dd${k}" data-dayw="${w.n}" data-dayd="${d}" ${S.days[k]?"checked":""}> J’ai terminé ma journée</label></div>`;
+}
+function renderToday(){
+  const box=document.getElementById("today"),c=currentN();
+  if(c>12){box.innerHTML=`<div class="today" style="--c:var(--ok)"><div><span class="eyebrow">Fiche du jour</span><h3>Parcours terminé</h3><p class="note">Revois les fiches de ton choix ou recommence une ligne pour consolider.</p></div></div>`;return;}
+  const w=W[c-1],d=firstDay(w);
+  box.innerHTML=`<div class="today" style="--c:${col(w.l)}"><div><span class="eyebrow">Fiche du jour</span><h3>S${w.n} · Jour ${d+1} · ${DN[d]}</h3><p class="note">${esc(w.st)} : ${DSUM[d]}.</p></div><button type="button" class="go" data-today data-n="${w.n}" data-d="${d}">Ouvrir la fiche</button></div>`;
+}
+
+/* ---------- rendu ---------- */
+function renderDay(){
+  document.getElementById("daybar").innerHTML=DAY.map(b=>`<div style="flex:${b.m};background:var(${b.c})" title="${b.k} · ${b.m} min">${b.m}<span>&nbsp;min</span></div>`).join("");
+  document.getElementById("blocks").innerHTML=DAY.map(b=>`<div class="block" style="--c:var(${b.c})"><span class="eyebrow">${b.m} min</span><b>${b.k}</b><small>${b.d}</small></div>`).join("");
+}
+function renderHero(){
+  const total=W.reduce((a,w)=>a+tasksOf(w).length,0), done=W.reduce((a,w)=>a+doneCount(w),0);
+  document.getElementById("pct").textContent=done+" / "+total+" exercices · "+Math.round(done/total*100)+" %";
+  document.getElementById("bar").innerHTML=LINES.map((L,l)=>{const ws=W.filter(w=>w.l===l);const d=ws.reduce((a,w)=>a+doneCount(w),0);return `<i style="width:${d/total*100}%;background:var(${L.c})"></i>`;}).join("");
+  const c=currentN();
+  document.getElementById("now").textContent=c>12?"Terminus atteint. ¡Felicidades!":"S"+c+" · "+W[c-1].st+" ("+doneCount(W[c-1])+"/"+tasksOf(W[c-1]).length+")";
+}
+function renderMap(){
+  const c=currentN();
+  document.getElementById("map").innerHTML=LINES.map((L,l)=>{
+    const ws=W.filter(w=>w.l===l);
+    return `<div class="line" style="--c:var(${L.c})"><div class="line-h"><span class="line-badge">${L.k}</span><span>${L.name}</span></div><div class="stops">${ws.map(w=>{
+      const cls=isDone(w)?"done":(isOpen(w.n)?(w.n===c?"current":"open"):"locked");
+      return `<button class="stop ${cls}" type="button" data-go="${w.n}" aria-label="Semaine ${w.n}, ${w.st}${cls==="locked"?", fermée":""}"><span class="dot">${w.n}</span><span class="name">${w.st}</span></button>`;}).join("")}</div></div>`;
+  }).join("");
+}
+function weekHTML(w,openIt){
+  const c=col(w.l), tasks=tasksOf(w), dc=doneCount(w);
+  const head=`<span class="wk-n">L${w.l+1} · S${w.n} · ${esc(w.st).toUpperCase()}</span><div class="wk-title"><h4>${w.t}</h4><p>${w.goal}</p></div>`;
+  if(!isOpen(w.n)){
+    return `<div class="week locked" id="s${w.n}" style="--c:var(--rule)">${head}<span class="lock">${LOCK} Fermée</span><div class="topics">Au programme : ${w.verbs}. Termine la semaine ${w.n-1} pour ouvrir cette station.</div></div>`;
+  }
+  const phr=w.phr.map(p=>`<li><button class="say" type="button" data-say="${esc(p[0])}" aria-label="Écouter : ${esc(p[0])}">${SPK}</button><span class="es">${p[0]}</span><span class="fr">${p[1]}</span></li>`).join("");
+  const sl=w.slang.map(s=>`<span class="chip"><b>${s[0]}</b> <em>${s[1]}</em></span>`).join("");
+  const extra=w.extra?`<div class="card"><div class="card-h"><h5>${w.extra[0]}</h5><span class="slot">Frases y jerga</span></div><ul class="note" style="margin:0;padding-left:18px;display:grid;gap:4px">${w.extra[1].map(x=>`<li>${x}</li>`).join("")}</ul></div>`:"";
+  const tk=tasks.map((t,i)=>{const id=`t${w.n}-${i}`,ex=w.exam&&i===tasks.length-1;return `<label class="task${ex?" exam":""}" for="${id}"><input type="checkbox" id="${id}" data-w="${w.n}" data-i="${i}" ${S.done[w.n+"-"+i]?"checked":""}><span class="tx">${ex?'<span class="tag">EXAMEN DE LIGNE</span>':""}${t}</span></label>`;}).join("");
+  return `<details class="week" id="s${w.n}" style="--c:${c}" ${openIt?"open":""}>
+  <summary>${head}<span class="wk-count${dc===tasks.length?" ok":""}" data-count="${w.n}">${dc}/${tasks.length}</span></summary>
+  <div class="wk-body">
+    <div class="days" data-days="${w.n}" style="--c:${c}">${daysInner(w,selDay(w))}</div>
+    <span class="eyebrow refh">Référence de la semaine</span>
+    <div class="grid2">
+      <div class="col">
+        <div class="card"><div class="card-h"><h5>Verbes et temps</h5><span class="slot">Verbos · 25 min</span></div><p class="verbs-t">${w.verbs}</p><p class="note">${w.vnote}</p></div>
+        <div class="card"><div class="card-h"><h5>Phrases du quotidien</h5><span class="slot">Frases y jerga · 25 min</span></div><ul class="phr">${phr}</ul></div>
+      </div>
+      <div class="col">
+        <div class="card"><div class="card-h"><h5>L’argot de la semaine</h5><span class="slot">Frases y jerga</span></div><div class="chips">${sl}</div></div>
+        <div class="card"><div class="card-h"><h5>Vocabulaire incontournable</h5><span class="slot">Repaso · Anki</span></div><p class="note">${w.vocab}</p></div>
+        ${extra}
+        <div class="card"><div class="card-h"><h5>Chanson</h5><span class="slot">Canción · 15 min</span></div><div class="song"><span class="t">${w.song.t}</span><span class="a">${w.song.a}</span>${w.song.q?`<blockquote>« ${w.song.q} »</blockquote>`:""}<p class="note">${w.song.task}</p></div></div>
+        <div class="card"><div class="card-h"><h5>Écoute</h5><span class="slot">Escucha · 20 min</span></div><p class="note">${w.listen}</p></div>
+      </div>
+    </div>
+    <div class="tasks"><div class="card-h"><h5>Exercices obligatoires</h5><span class="slot">Producción · 25 min + jour 7</span></div>${tk}</div>
+    <p class="challenge"><b>DÉFI BONUS</b><span>${w.dare}</span></p>
+  </div></details>`;
+}
+function renderWeeks(){
+  const c=currentN();
+  document.getElementById("phases").innerHTML=LINES.map((L,l)=>`<div class="phase" style="--c:var(${L.c})"><span class="line-badge">${L.k}</span><h3>${L.name}</h3><p>${L.desc}</p></div><div class="weeks">${W.filter(w=>w.l===l).map(w=>weekHTML(w,w.n===c)).join("")}</div>`).join("");
+}
+function rerenderFrom(n){
+  for(const w of W){if(w.n<n)continue;const el=document.getElementById("s"+w.n);if(!el)continue;const wasOpen=el.tagName==="DETAILS"&&el.open;const tmp=document.createElement("div");tmp.innerHTML=weekHTML(w,wasOpen||(w.n===currentN()&&el.tagName!=="DETAILS"));el.replaceWith(tmp.firstElementChild);}
+}
+function renderVerbs(){
+  document.getElementById("verbs").innerHTML=`<thead><tr><th>Verbe</th><th>Présent</th><th>Prétérit</th><th>Imparfait</th><th>Subjonctif</th><th>Conditionnel</th></tr></thead><tbody>${VERBS.map(v=>`<tr>${v.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody>`;
+}
+let gFilter="all";
+function renderGloss(){
+  const q=(document.getElementById("q").value||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const lab={n:"neutre",f:"familier",v:"vulgaire"};
+  const items=GLOSS.filter(g=>(gFilter==="all"||g[2]===gFilter)&&(!q||(g[0]+" "+g[1]).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").includes(q)));
+  document.getElementById("gloss").innerHTML=items.length?items.map(g=>`<div class="g"><div class="top"><b>${g[0]}</b><span class="reg ${g[2]}">${lab[g[2]]}</span></div><small>${g[1]}</small></div>`).join(""):`<p class="note">Aucun mot ne correspond. Essaie un autre terme ou le filtre « Tous ».</p>`;
+}
+function renderPlay(){
+  document.getElementById("play").innerHTML=W.map(w=>{const m=w.song.a.match(/(1[89]\d\d|20\d\d)/);return `<div><span class="w">S${w.n}</span><span><b>${w.song.t}</b> <span class="note">· ${w.song.a.replace(/,?\s*(1[89]\d\d|20\d\d).*$/,"")}</span></span><span class="y">${m?m[1]:(w.n===12?"libre":"trad.")}</span></div>`;}).join("");
+}
+function renderFinal(){
+  document.getElementById("final").innerHTML=FINAL.map((f,i)=>`<label class="task" for="f${i}" style="--c:var(--ok)"><input type="checkbox" id="f${i}" data-f="${i}" ${S.final[i]?"checked":""}><span class="tx">${f}</span></label>`).join("");
+}
+let toastT;
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200);}
+
+/* ---------- événements ---------- */
+document.addEventListener("change",e=>{
+  const el=e.target;
+  if(el.dataset&&el.dataset.dayw){
+    const k=el.dataset.dayw+"-"+el.dataset.dayd;
+    if(el.checked)S.days[k]=true;else delete S.days[k];
+    save();
+    const tb=document.querySelector(`.dtab[data-dw="${el.dataset.dayw}"][data-dd="${el.dataset.dayd}"]`);if(tb)tb.classList.toggle("ok",el.checked);
+    renderToday();
+    if(el.checked)toast(+el.dataset.dayd<6?"Jour "+(+el.dataset.dayd+1)+" terminé. ¡Bien hecho!":"Semaine bouclée. Vérifie tes exercices obligatoires.");
+    return;
+  }
+  if(el.dataset&&el.dataset.w){
+    const n=+el.dataset.w,w=W[n-1],before=isDone(w);
+    if(el.checked)S.done[n+"-"+el.dataset.i]=true;else delete S.done[n+"-"+el.dataset.i];
+    save();
+    const cnt=document.querySelector(`[data-count="${n}"]`);const dc=doneCount(w),tot=tasksOf(w).length;
+    if(cnt){cnt.textContent=dc+"/"+tot;cnt.classList.toggle("ok",dc===tot);}
+    const after=isDone(w);
+    if(before!==after){rerenderFrom(n+1);if(after&&n<12)toast("Station "+(n+1)+" · "+W[n].st+" ouverte. ¡Órale!");if(after&&n===12)toast("Terminus atteint. ¡Felicidades, carnal!");}
+    renderHero();renderMap();renderToday();
+  }
+  if(el.dataset&&el.dataset.f!==undefined){if(el.checked)S.final[el.dataset.f]=true;else delete S.final[el.dataset.f];save();}
+});
+document.addEventListener("click",e=>{
+  const s=e.target.closest("[data-say]");if(s){e.preventDefault();speak(s.dataset.say);return;}
+  const tb=e.target.closest("[data-dd]");if(tb){const n=+tb.dataset.dw,d=+tb.dataset.dd;SEL[n]=d;const box=document.querySelector(`[data-days="${n}"]`);if(box){box.innerHTML=daysInner(W[n-1],d);const f=box.querySelector(`.dtab[data-dd="${d}"]`);if(f)f.focus();}return;}
+  const td=e.target.closest("[data-today]");if(td){const n=+td.dataset.n,d=+td.dataset.d;SEL[n]=d;const el=document.getElementById("s"+n);if(el&&el.tagName==="DETAILS")el.open=true;const box=document.querySelector(`[data-days="${n}"]`);if(box){box.innerHTML=daysInner(W[n-1],d);box.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}return;}
+  const g=e.target.closest("[data-go]");if(g){const el=document.getElementById("s"+g.dataset.go);if(el){if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}return;}
+  const f=e.target.closest(".fbtn");if(f){gFilter=f.dataset.r;document.querySelectorAll(".fbtn").forEach(b=>b.setAttribute("aria-pressed",b===f?"true":"false"));renderGloss();}
+});
+document.getElementById("q").addEventListener("input",renderGloss);
+const rb=document.getElementById("reset");let armT;
+rb.addEventListener("click",()=>{
+  if(!rb.classList.contains("arm")){rb.classList.add("arm");rb.textContent="Confirmer : tout effacer ?";clearTimeout(armT);armT=setTimeout(()=>{rb.classList.remove("arm");rb.textContent="Remettre la progression à zéro";},4000);return;}
+  S={done:{},final:{},days:{}};for(const k in SEL)delete SEL[k];save();rb.classList.remove("arm");rb.textContent="Remettre la progression à zéro";
+  renderWeeks();renderHero();renderMap();renderFinal();renderToday();toast("Progression remise à zéro.");
+});
+
+renderDay();renderHero();renderToday();renderMap();renderWeeks();renderVerbs();renderGloss();renderPlay();renderFinal();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+(function () {
+  const box = document.getElementById("install");
+  if (!box) return;
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (standalone) return;
+  let later = false;
+  try { later = localStorage.getItem("ruta-install-later") === "1"; } catch (e) {}
+  if (later) return;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const closeBtn = '<button type="button" class="reset" data-install-later>Plus tard</button>';
+  function show(html) { box.innerHTML = html; box.hidden = false; }
+  box.addEventListener("click", async (e) => {
+    if (e.target.closest("[data-install-later]")) {
+      box.hidden = true;
+      try { localStorage.setItem("ruta-install-later", "1"); } catch (err) {}
+    }
+    if (e.target.closest("[data-install-now]") && window.__rutaPrompt) {
+      window.__rutaPrompt.prompt();
+      await window.__rutaPrompt.userChoice;
+      window.__rutaPrompt = null;
+      box.hidden = true;
+    }
+  });
+  addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    window.__rutaPrompt = e;
+    show('<div class="install"><div><b>Installer l’appli</b><span class="note">Une icône sur ton écran d’accueil, en plein écran, utilisable hors ligne.</span></div><div class="btns">' + closeBtn + '<button type="button" class="go" data-install-now>Installer</button></div></div>');
+  });
+  addEventListener("appinstalled", () => { box.hidden = true; });
+  if (ios) {
+    show('<div class="install"><div><b>Installer l’appli sur iPhone</b><span class="note">Dans Safari, touche le bouton Partager (carré avec une flèche), puis « Sur l’écran d’accueil ». Installe-la avant de commencer : la progression de l’appli est séparée de celle de Safari.</span></div><div class="btns">' + closeBtn + '</div></div>');
+  }
+})();
+</script>
+</body>
+</html>
