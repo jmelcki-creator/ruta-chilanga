@@ -202,6 +202,33 @@ ol.dsteps li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padd
 .go{padding:10px 16px;border-radius:9px;border:0;background:var(--c);color:var(--surface);font-weight:700;cursor:pointer}
 @media (max-width:560px){ol.dsteps li{grid-template-columns:minmax(0,1fr);gap:6px}.dsteps .m{grid-template-columns:auto auto 1fr;align-items:center;gap:8px}}
 
+/* Révision intégrée */
+.btn2{padding:10px 16px;border-radius:9px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+.btn2.sm{padding:6px 12px;font-size:13px;margin-top:8px}
+.today .acts{display:flex;gap:8px;flex-wrap:wrap}
+.srs{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;justify-content:center;overflow:auto;
+  padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
+.srs-in{width:100%;max-width:560px;display:flex;flex-direction:column;gap:18px;--c:var(--l2)}
+.srs-top{display:flex;align-items:center;gap:12px}
+.srs-top #srs-c{margin-left:auto}
+.srs-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);background:var(--surface);font-size:22px;line-height:1;cursor:pointer}
+.srs-bar{height:6px;background:var(--soft);border-radius:99px;overflow:hidden}
+.srs-bar i{display:block;height:100%;width:0;background:var(--l2);transition:width .3s}
+.srs-card{flex:1;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:28px 22px;display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:300px}
+.srs-q{font-family:var(--display);font-size:clamp(24px,6vw,32px);font-weight:700;line-height:1.2;text-wrap:balance}
+.srs-a{font-size:clamp(22px,5.5vw,28px);font-weight:600;color:var(--l2);border-top:1px dashed var(--rule);padding-top:16px}
+.say.big{width:auto;height:auto;border-radius:99px;padding:8px 14px;display:inline-flex;gap:8px;align-items:center;align-self:flex-start;font-weight:600;font-size:14px}
+.srs-act{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.srs-act > :only-child{grid-column:1/-1}
+.srs-act button{padding:14px;font-size:16px}
+
+/* Avant de commencer */
+.prep{background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:8px;padding:10px 12px;font-size:14px}
+.prep b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+details.kit{margin-top:14px;background:var(--surface);border:1px solid var(--rule);border-radius:12px}
+details.kit summary{cursor:pointer;padding:14px 16px;font-weight:600}
+details.kit .tbl{margin:0 16px 16px}
+
 /* Toolbox */
 .tools{display:grid;gap:22px}
 .panel{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px;display:grid;gap:12px;min-width:0}
@@ -279,6 +306,35 @@ tr:last-child td{border-bottom:0}
     <div id="today"></div>
     <div id="install" hidden></div>
   </header>
+
+  <section id="avant">
+    <div class="sec-h">
+      <span class="eyebrow">Avant de commencer</span>
+      <h2>Rien d’autre à installer le premier jour</h2>
+      <p>Le cours, la révision et l’audio sont dans cette appli, et le dictaphone de ton téléphone suffit pour t’enregistrer. Il reste deux réglages de 3 minutes.</p>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>1. Une voix espagnole (Mexique)</b><p>Pour que les boutons d’écoute aient l’accent mexicain. iPhone : Réglages › Accessibilité › Contenu énoncé › Voix. Android : cherche « synthèse vocale » dans les paramètres.</p></div>
+      <div class="rule"><b>2. Le clavier espagnol</b><p>Pour taper ñ, ¿ et ¡ dans tes messages. iPhone : Réglages › Général › Clavier › Claviers. Android : cherche « clavier » dans les paramètres.</p></div>
+      <div class="rule"><b>Le reste, au bon moment</b><p>Quand une station a besoin d’un autre outil, la fiche du jour te le dit ce jour-là, sous « À préparer aujourd’hui », avec une option gratuite.</p></div>
+    </div>
+    <details class="kit">
+      <summary>Voir tout ce que tu utiliseras en 12 semaines</summary>
+      <div class="tbl"><table>
+        <thead><tr><th>À partir de</th><th>Outil</th><th>Pour quoi</th><th>Prix</th></tr></thead>
+        <tbody>
+          <tr><td>S1</td><td>Dictaphone du téléphone</td><td>T’enregistrer</td><td>Déjà installé</td></tr>
+          <tr><td>S1</td><td>YouTube</td><td>Chansons, vidéos de Mexico</td><td>Gratuit</td></tr>
+          <tr><td>S3</td><td>Google Maps ou Plans</td><td>Exercice « GPS humain »</td><td>Déjà installé</td></tr>
+          <tr><td>S4</td><td>Netflix, ou YouTube à la place</td><td>Séries mexicaines</td><td>Abonnement, ou gratuit avec YouTube</td></tr>
+          <tr><td>S6</td><td>Tandem ou HelloTalk</td><td>Parler avec des Mexicains</td><td>Gratuit</td></tr>
+          <tr><td>S8</td><td>Spotify ou Podcasts</td><td>Podcast Leyendas Legendarias</td><td>Gratuit</td></tr>
+          <tr><td>S9</td><td>italki (facultatif)</td><td>Un prof mexicain pour les examens</td><td>Cours payants, Tandem gratuit à la place</td></tr>
+          <tr><td>Au choix</td><td>Anki (facultatif)</td><td>Aller plus loin que la révision intégrée</td><td>Gratuit, sauf sur iPhone</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+  </section>
 
   <section id="methode">
     <div class="sec-h">
@@ -358,7 +414,7 @@ tr:last-child td{border-bottom:0}
           <div><b>Séries (Netflix)</b><ul><li>Club de Cuervos</li><li>La Casa de las Flores</li><li>¿Quién mató a Sara?</li></ul></div>
           <div><b>Films</b><ul><li>Nosotros los Nobles (2013)</li><li>Y tu mamá también (2001)</li><li>Coco, en version latino</li></ul></div>
           <div><b>YouTube et podcasts</b><ul><li>Luisito Comunica (vlogs, débit rapide)</li><li>Leyendas Legendarias (podcast humour)</li><li>Vidéos de taquerías à CDMX</li></ul></div>
-          <div><b>Outils</b><ul><li>Anki : révision espacée</li><li>Tandem, HelloTalk : échanges</li><li>italki : profs, filtre « Mexique »</li><li>Forvo : prononciation de natifs</li></ul></div>
+          <div><b>Outils</b><ul><li>Anki (facultatif) : révision avancée</li><li>Tandem, HelloTalk : échanges</li><li>italki : profs, filtre « Mexique »</li><li>Forvo : prononciation de natifs</li></ul></div>
         </div>
       </div>
 
@@ -375,6 +431,14 @@ tr:last-child td{border-bottom:0}
   </section>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
+<div class="srs" id="srs" hidden role="dialog" aria-modal="true" aria-labelledby="srs-t">
+  <div class="srs-in">
+    <div class="srs-top"><span class="eyebrow" id="srs-t">Révision du jour</span><span class="eyebrow" id="srs-c"></span><button class="srs-x" type="button" data-srs="close" aria-label="Fermer la révision">×</button></div>
+    <div class="srs-bar"><i id="srs-p"></i></div>
+    <div class="srs-card" id="srs-card"></div>
+    <div class="srs-act" id="srs-act"></div>
+  </div>
+</div>
 
 <script>
 const LINES=[
@@ -384,7 +448,7 @@ const LINES=[
   {k:"L4",name:"Fluidez",c:"--l4",desc:"Hypothèses, imprévus, travail, et une semaine d’immersion totale pour finir."}
 ];
 const DAY=[
-  {m:10,k:"Repaso",d:"Révision Anki des phrases et mots des semaines passées.",c:"--l1"},
+  {m:10,k:"Repaso",d:"Révision intégrée : les phrases et l’argot de toutes les stations ouvertes, au bon rythme.",c:"--l1"},
   {m:20,k:"Escucha",d:"Écoute active de la source indiquée dans la station, sous-titres en espagnol.",c:"--l2"},
   {m:25,k:"Verbos",d:"Conjugaison à voix haute, puis phrases sur ta vie avec ces verbes.",c:"--l3"},
   {m:25,k:"Frases y jerga",d:"Shadowing : écouter, répéter avec le ton, puis mini-dialogues.",c:"--l4"},
@@ -402,7 +466,7 @@ const W=[
  vocab:"Nombres 0–100 · pesos y centavos · jours de la semaine · familia (mamá, papá, hermano, primo) · sí / no / claro",
  extra:["Prononciation",["Pas de « z » espagnol : <b>cerveza</b> se dit « servesa ».","<b>ll</b> et <b>y</b> sonnent comme le « y » de yoga.","<b>j</b> = un h soufflé doux. Dans <b>México</b> et <b>Oaxaca</b>, le x se dit aussi comme un j.","Les voyelles ne sont jamais nasales : <b>con</b> ne se dit pas comme « con » en français.","Le r roulé : entraîne-toi sur <b>pero / perro</b>, 5 minutes par jour."]],
  song:{t:"Cielito Lindo",a:"Traditionnelle, Quirino Mendoza y Cortés, 1882",q:"Ay, ay, ay, ay, canta y no llores…",task:"Structure à recycler : <b>[verbe] y no [verbe]</b>. « Come y no llores », « Baila y no pienses », « Habla y no tengas miedo ». Puis : « porque cantando se alegran… » → <b>porque + gérondif + se…</b> : « porque bailando se olvida el estrés »."},
- ex:["Shadowing : enregistre les 9 phrases de la semaine avec l’accent, puis compare avec un natif (vidéo ou Forvo).","Présente-toi en 60 secondes sans notes (nom, origine, âge, métier, pourquoi le Mexique). Enregistre-toi.","Chante le refrain de Cielito Lindo de mémoire et écris 5 remixes « X y no Y » sur ta vie.","Crée 50 cartes Anki : salutations, nombres, jours.","Caisse enregistreuse : dis à voix haute le prix en pesos de 20 objets autour de toi (« Esta taza cuesta ciento veinte pesos »)."],
+ ex:["Shadowing : enregistre les 9 phrases de la semaine avec l’accent, puis compare avec un natif (vidéo ou Forvo).","Présente-toi en 60 secondes sans notes (nom, origine, âge, métier, pourquoi le Mexique). Enregistre-toi.","Chante le refrain de Cielito Lindo de mémoire et écris 5 remixes « X y no Y » sur ta vie.","Écris à la main 50 mots (salutations, nombres, jours) et récite-les sans regarder.","Caisse enregistreuse : dis à voix haute le prix en pesos de 20 objets autour de toi (« Esta taza cuesta ciento veinte pesos »)."],
  dare:"Parle seul 5 minutes en espagnol chaque matin, même mal, même lentement."},
 {n:2,l:0,st:"Taquería",t:"Commander comme un local",
  goal:"Commander, poser des questions sur la nourriture, payer. Et parler de tes projets avec le futur que les Mexicains utilisent vraiment.",
@@ -553,8 +617,8 @@ const FINAL=[
 
 /* ---------- état ---------- */
 const KEY="ruta-chilanga-v1";
-let S={done:{},final:{},days:{}};
-try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);S.done=p.done||{};S.final=p.final||{};S.days=p.days||{};}}catch(e){}
+let S={done:{},final:{},days:{},srs:{}};
+try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);S.done=p.done||{};S.final=p.final||{};S.days=p.days||{};S.srs=p.srs||{};}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){const s=document.getElementById("saveinfo");if(s)s.textContent="Ce navigateur bloque l’enregistrement : ta progression sera perdue en fermant la page.";}}
 const tasksOf=w=>w.exam?[...w.ex,w.exam]:w.ex;
 const doneCount=w=>tasksOf(w).filter((_,i)=>S.done[w.n+"-"+i]).length;
@@ -586,13 +650,13 @@ function plan(w,d){
   const first=w.n===1, pA=part(w.phr,3,0), pB=part(w.phr,3,1), pC=part(w.phr,3,2), s1=part(w.slang,2,0), s2=part(w.slang,2,1);
   const exN=i=>`<b>Exercice obligatoire ${i+1}.</b> ${w.ex[i]}`;
   const R=[
-    first?"Installe Anki et crée tes premières cartes avec les phrases et le vocabulaire de la semaine.":"Crée les cartes de la semaine (phrases + vocabulaire), puis fais les révisions du jour.",
-    "Révisions Anki du jour. Dis chaque réponse à voix haute avant de retourner la carte.",
-    "Anki en sens inverse : tu lis le français, tu dis l’espagnol à voix haute.",
-    first?"Révisions Anki du jour, puis compte de 0 à 100 de 5 en 5 à voix haute.":"Révisions Anki du jour, puis récite 5 phrases d’une semaine passée sans regarder.",
-    "Révisions Anki. Ajoute en nouvelles cartes les phrases ratées hier.",
-    first?"Révisions Anki, puis dis 10 prix en pesos à voix haute.":"Révisions Anki, puis prends 10 mots au hasard dans le glossaire et fais une phrase avec chacun.",
-    "Revois seulement les cartes que tu as ratées cette semaine."];
+    first?"Première révision : tu lis le français, tu dis l’espagnol à voix haute, puis tu retournes la carte. Les cartes de chaque nouvelle station s’ajoutent toutes seules.":"Révision du jour : les cartes de cette station viennent de s’ajouter à celles des semaines passées.",
+    "Révision du jour. Dis chaque réponse à voix haute avant de retourner la carte.",
+    "Révision du jour. Pour chaque carte réussie, invente une deuxième phrase avec le même mot.",
+    first?"Révision du jour, puis compte de 0 à 100 de 5 en 5 à voix haute.":"Révision du jour, puis récite 5 phrases d’une semaine passée sans regarder.",
+    "Révision du jour. Sois honnête : « À revoir » dès que tu as hésité.",
+    first?"Révision du jour, puis dis 10 prix en pesos à voix haute.":"Révision du jour, puis prends 10 mots au hasard dans le glossaire et fais une phrase avec chacun.",
+    "Révision du jour, puis répète 5 fois chaque phrase de la semaine qui t’a posé problème."].map(x=>x+'<div><button type="button" class="btn2 sm" data-srs="open">Lancer la révision</button></div>');
   const E=[
     `Première écoute, sous-titres espagnols, sans pause : capte le sujet général. <span class="note">Source : ${w.listen}</span>`,
     "Même source : réécoute 10 minutes en faisant pause à chaque phrase comprise à moitié. Note 5 expressions.",
@@ -614,7 +678,7 @@ function plan(w,d){
     `Même méthode avec les phrases suivantes, puis revois celles d’hier.${pchips(pB)}`,
     `Dernières phrases de la semaine, puis la première moitié de l’argot : une phrase perso pour chaque mot.${pchips(pC)}${schips(s1)}`,
     `Seconde moitié de l’argot : une phrase perso pour chaque mot, dite avec le bon ton.${schips(s2)}`,
-    "Test de mémoire : lis la traduction française de chaque phrase de la semaine et dis l’espagnol. Les ratées vont dans Anki.",
+    "Test de mémoire : lis la traduction française de chaque phrase de la semaine et dis l’espagnol. Répète 5 fois de plus celles que tu as ratées.",
     "Mini-dialogue : écris et joue un dialogue d’une minute avec 6 phrases et 4 mots d’argot de la semaine. Fais les deux voix.",
     "Récite toutes les phrases et tout l’argot de la semaine sans aide. Objectif : 80 % du premier coup."];
   const t=w.song.t;
@@ -633,6 +697,15 @@ function plan(w,d){
     (w.exam?`<b>${w.exam}</b>`:`<b>Défi de la semaine.</b> ${w.dare}`)+` <span class="note">Termine aussi les exercices obligatoires non cochés : ce sont eux qui ouvrent la station suivante.</span>`];
   return [R[d],E[d],V[d],F[d],C[d],P[d]];
 }
+const PREP={
+  "1-0":"Les 2 réglages de « Avant de commencer » : la voix et le clavier espagnols. 3 minutes.",
+  "3-0":"Pour l’exercice 1, ouvre Google Maps ou Plans, déjà sur ton téléphone.",
+  "4-0":"L’écoute de la semaine passe par Netflix. Pas d’abonnement ? Prends un vlog mexicain sur YouTube à la place.",
+  "6-0":"Installe Tandem ou HelloTalk (gratuits) et cherche un partenaire mexicain. Fais-le dès aujourd’hui : il te le faut pour le jour 5.",
+  "8-0":"L’écoute de la semaine est un podcast : cherche « Leyendas Legendarias » sur Spotify ou dans Podcasts.",
+  "9-0":"L’examen du jour 7 se fait avec un natif : ton partenaire Tandem (gratuit), ou un prof sur italki si tu préfères. Fixe le rendez-vous dès aujourd’hui.",
+  "12-0":"L’exercice 4 demande 30 minutes avec un natif : propose dès maintenant un créneau à ton partenaire."
+};
 function firstDay(w){let d=0;while(d<6&&S.days[w.n+"-"+d])d++;return d;}
 const selDay=w=>SEL[w.n]!==undefined?SEL[w.n]:firstDay(w);
 function daysInner(w,d){
@@ -640,14 +713,42 @@ function daysInner(w,d){
   const k=w.n+"-"+d;
   return `<div class="days-h"><h5>Fiches du jour</h5><span class="slot">7 jours · 2 h par jour</span></div>
   <div class="dtabs" role="tablist" aria-label="Jours de la semaine ${w.n}">${DN.map((x,i)=>`<button type="button" role="tab" class="dtab${S.days[w.n+"-"+i]?" ok":""}" aria-selected="${i===d}" data-dw="${w.n}" data-dd="${i}" title="Jour ${i+1} · ${x}">J${i+1}<span class="ck"></span></button>`).join("")}</div>
-  <div class="dpanel" role="tabpanel"><div class="dhead"><b>Jour ${d+1} · ${DN[d]}</b><span class="slot">S${w.n} · ${esc(w.st)}</span></div><ol class="dsteps">${steps}</ol>
+  <div class="dpanel" role="tabpanel"><div class="dhead"><b>Jour ${d+1} · ${DN[d]}</b><span class="slot">S${w.n} · ${esc(w.st)}</span></div>${PREP[k]?`<p class="prep"><b>À préparer aujourd’hui</b>${PREP[k]}</p>`:""}<ol class="dsteps">${steps}</ol>
   <label class="daydone" for="dd${k}"><input type="checkbox" id="dd${k}" data-dayw="${w.n}" data-dayd="${d}" ${S.days[k]?"checked":""}> J’ai terminé ma journée</label></div>`;
 }
 function renderToday(){
   const box=document.getElementById("today"),c=currentN();
   if(c>12){box.innerHTML=`<div class="today" style="--c:var(--ok)"><div><span class="eyebrow">Fiche du jour</span><h3>Parcours terminé</h3><p class="note">Revois les fiches de ton choix ou recommence une ligne pour consolider.</p></div></div>`;return;}
   const w=W[c-1],d=firstDay(w);
-  box.innerHTML=`<div class="today" style="--c:${col(w.l)}"><div><span class="eyebrow">Fiche du jour</span><h3>S${w.n} · Jour ${d+1} · ${DN[d]}</h3><p class="note">${esc(w.st)} : ${DSUM[d]}.</p></div><button type="button" class="go" data-today data-n="${w.n}" data-d="${d}">Ouvrir la fiche</button></div>`;
+  box.innerHTML=`<div class="today" style="--c:${col(w.l)}"><div><span class="eyebrow">Fiche du jour</span><h3>S${w.n} · Jour ${d+1} · ${DN[d]}</h3><p class="note">${esc(w.st)} : ${DSUM[d]}.</p></div><div class="acts"><button type="button" class="btn2" data-srs="open">${(n=>n?`Révision · ${n} carte${n>1?"s":""}`:"Révision à jour")(srsCount())}</button><button type="button" class="go" data-today data-n="${w.n}" data-d="${d}">Ouvrir la fiche</button></div></div>`;
+}
+
+/* ---------- révision intégrée (répétition espacée) ---------- */
+const INT=[0,1,2,4,8,16];
+const dayNum=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5);};
+function allCards(){const out=[];for(const w of W){if(!isOpen(w.n))break;w.phr.forEach((p,i)=>out.push({id:`p${w.n}-${i}`,q:p[1],a:p[0],n:w.n}));w.slang.forEach((s,i)=>{if(s[0]!=="Révision")out.push({id:`s${w.n}-${i}`,q:s[1],a:s[0],n:w.n,sl:1});});}return out;}
+function sessionQueue(){const t=dayNum(),cs=allCards();const due=cs.filter(c=>S.srs[c.id]&&S.srs[c.id].d<=t).slice(0,40);const fresh=cs.filter(c=>!S.srs[c.id]).slice(0,12);return [...due,...fresh];}
+const srsCount=()=>sessionQueue().length;
+let Q=[],qi=0,seen=0,again=new Set(),srsFrom=null;
+function openSRS(from){Q=sessionQueue();qi=0;seen=0;again=new Set();srsFrom=from||null;document.getElementById("srs").hidden=false;document.body.style.overflow="hidden";showCard(false);}
+function closeSRS(){document.getElementById("srs").hidden=true;document.body.style.overflow="";renderToday();if(srsFrom&&document.contains(srsFrom))srsFrom.focus();}
+function showCard(rev){
+  const card=document.getElementById("srs-card"),act=document.getElementById("srs-act"),cnt=document.getElementById("srs-c"),bar=document.getElementById("srs-p");
+  if(qi>=Q.length){
+    bar.style.width="100%";cnt.textContent="";
+    card.innerHTML=Q.length?`<span class="eyebrow">Terminé</span><p class="srs-q">¡Listo!</p><p class="note">${seen} cartes revues. Les cartes que tu connais bien reviendront dans quelques jours, les autres dès demain.</p>`:`<span class="eyebrow">Rien à réviser</span><p class="srs-q">Tout est à jour.</p><p class="note">Reviens demain : de nouvelles cartes seront prêtes.</p>`;
+    act.innerHTML=`<button type="button" class="go" data-srs="close">Terminer</button>`;act.firstElementChild.focus();return;
+  }
+  const c=Q[qi];cnt.textContent=(qi+1)+" / "+Q.length;bar.style.width=(qi/Q.length*100)+"%";
+  card.innerHTML=`<span class="eyebrow">S${c.n} · ${c.sl?"argot":"phrase"}${S.srs[c.id]?"":" · nouvelle"}</span><p class="srs-q">${c.q}</p>`+(rev?`<p class="srs-a">${c.a}</p><button type="button" class="say big" data-say="${esc(strip(c.a))}">${SPK} Écouter</button>`:`<p class="note">Dis la réponse en espagnol à voix haute, puis retourne la carte.</p>`);
+  act.innerHTML=rev?`<button type="button" class="btn2" data-srs="again">À revoir</button><button type="button" class="go" data-srs="ok">Je savais</button>`:`<button type="button" class="go" data-srs="flip">Voir la réponse</button>`;
+  act.lastElementChild.focus();
+}
+function grade(ok){
+  const c=Q[qi],t=dayNum(),cur=S.srs[c.id]||{b:0,d:t};
+  if(ok){const b=Math.min(cur.b+1,5);S.srs[c.id]={b,d:t+INT[b]};}
+  else{S.srs[c.id]={b:1,d:t+1};if(!again.has(c.id)){again.add(c.id);Q.push(c);}}
+  save();seen++;qi++;showCard(false);
 }
 
 /* ---------- rendu ---------- */
@@ -693,7 +794,7 @@ function weekHTML(w,openIt){
       </div>
       <div class="col">
         <div class="card"><div class="card-h"><h5>L’argot de la semaine</h5><span class="slot">Frases y jerga</span></div><div class="chips">${sl}</div></div>
-        <div class="card"><div class="card-h"><h5>Vocabulaire incontournable</h5><span class="slot">Repaso · Anki</span></div><p class="note">${w.vocab}</p></div>
+        <div class="card"><div class="card-h"><h5>Vocabulaire incontournable</h5><span class="slot">Repaso</span></div><p class="note">${w.vocab}</p></div>
         ${extra}
         <div class="card"><div class="card-h"><h5>Chanson</h5><span class="slot">Canción · 15 min</span></div><div class="song"><span class="t">${w.song.t}</span><span class="a">${w.song.a}</span>${w.song.q?`<blockquote>« ${w.song.q} »</blockquote>`:""}<p class="note">${w.song.task}</p></div></div>
         <div class="card"><div class="card-h"><h5>Écoute</h5><span class="slot">Escucha · 20 min</span></div><p class="note">${w.listen}</p></div>
@@ -755,16 +856,18 @@ document.addEventListener("change",e=>{
 });
 document.addEventListener("click",e=>{
   const s=e.target.closest("[data-say]");if(s){e.preventDefault();speak(s.dataset.say);return;}
+  const sr=e.target.closest("[data-srs]");if(sr){const a=sr.dataset.srs;if(a==="open")openSRS(sr);else if(a==="close")closeSRS();else if(a==="flip")showCard(true);else if(a==="ok")grade(true);else if(a==="again")grade(false);return;}
   const tb=e.target.closest("[data-dd]");if(tb){const n=+tb.dataset.dw,d=+tb.dataset.dd;SEL[n]=d;const box=document.querySelector(`[data-days="${n}"]`);if(box){box.innerHTML=daysInner(W[n-1],d);const f=box.querySelector(`.dtab[data-dd="${d}"]`);if(f)f.focus();}return;}
   const td=e.target.closest("[data-today]");if(td){const n=+td.dataset.n,d=+td.dataset.d;SEL[n]=d;const el=document.getElementById("s"+n);if(el&&el.tagName==="DETAILS")el.open=true;const box=document.querySelector(`[data-days="${n}"]`);if(box){box.innerHTML=daysInner(W[n-1],d);box.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}return;}
   const g=e.target.closest("[data-go]");if(g){const el=document.getElementById("s"+g.dataset.go);if(el){if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}return;}
   const f=e.target.closest(".fbtn");if(f){gFilter=f.dataset.r;document.querySelectorAll(".fbtn").forEach(b=>b.setAttribute("aria-pressed",b===f?"true":"false"));renderGloss();}
 });
 document.getElementById("q").addEventListener("input",renderGloss);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.getElementById("srs").hidden)closeSRS();});
 const rb=document.getElementById("reset");let armT;
 rb.addEventListener("click",()=>{
   if(!rb.classList.contains("arm")){rb.classList.add("arm");rb.textContent="Confirmer : tout effacer ?";clearTimeout(armT);armT=setTimeout(()=>{rb.classList.remove("arm");rb.textContent="Remettre la progression à zéro";},4000);return;}
-  S={done:{},final:{},days:{}};for(const k in SEL)delete SEL[k];save();rb.classList.remove("arm");rb.textContent="Remettre la progression à zéro";
+  S={done:{},final:{},days:{},srs:{}};for(const k in SEL)delete SEL[k];save();rb.classList.remove("arm");rb.textContent="Remettre la progression à zéro";
   renderWeeks();renderHero();renderMap();renderFinal();renderToday();toast("Progression remise à zéro.");
 });
 

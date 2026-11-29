@@ -1,6 +1,6 @@
 // Ruta Chilanga : fonctionnement hors ligne.
 // Change VERSION à chaque mise à jour du cours pour que les téléphones récupèrent la nouvelle version.
-const VERSION = "ruta-v1";
+const VERSION = "ruta-v2";
 const FONTS = "ruta-fonts";
 const SHELL = [
   "./",
